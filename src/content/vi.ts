@@ -365,8 +365,8 @@ export const home = {
 
   pricing: {
     lesson: 'Bảng giá',
-    title: 'Gói theo số học sinh',
-    lead: 'Trung tâm chọn gói vừa với số học sinh của mình. Tiny Ant đang cho dùng thử miễn phí trước khi đăng ký.',
+    title: 'Giá theo mỗi học sinh',
+    lead: 'Trung tâm trả theo số học sinh đang học mỗi tháng, đông học sinh thì giá mỗi em thấp hơn. Tiny Ant cho dùng thử miễn phí 1 tháng trước khi đăng ký.',
     link: 'Xem bảng giá chi tiết',
   },
 
@@ -384,7 +384,7 @@ export const home = {
     items: [
       {
         q: 'Tiny Ant có phù hợp với trung tâm nhỏ không?',
-        a: 'Có. Tiny Ant có gói riêng theo số học sinh: 1–50, 51–100, 101–200 và trên 200 học sinh. Lớp nhỏ chọn gói nhỏ, không phải trả cho phần không dùng tới.',
+        a: 'Có. Tiny Ant tính tiền theo số học sinh đang học: 39.000 đồng mỗi học sinh mỗi tháng nếu trung tâm có dưới 100 học sinh. Lớp nhỏ chỉ trả cho số học sinh thật, không phải trả cho phần không dùng tới.',
       },
       {
         q: 'Phụ huynh có cần cài app không?',
@@ -416,7 +416,7 @@ export const home = {
       },
       {
         q: 'Tôi có thể dùng thử trước khi đăng ký không?',
-        a: 'Có. Tiny Ant đang cho dùng thử miễn phí. Anh/chị đăng ký dùng thử ngay bên cạnh, chúng tôi liên hệ trong 1 ngày làm việc để hướng dẫn bắt đầu.',
+        a: 'Có. Tiny Ant cho dùng thử miễn phí 1 tháng. Anh/chị đăng ký dùng thử ngay bên cạnh, chúng tôi liên hệ trong 1 ngày làm việc để hướng dẫn bắt đầu.',
       },
     ],
   },
@@ -439,34 +439,35 @@ export const home = {
   },
 } as const
 
-// 4 gói theo số học sinh: dùng ở trang chủ và /bang-gia.
+// 4 mức giá theo số học sinh đang học: dùng ở trang chủ và /bang-gia.
+// price = đồng mỗi học sinh mỗi tháng; mức chọn theo tổng số học sinh, áp cho cả trung tâm.
+// Phải khớp PRICE_TIERS trong app (frontend/src/lib/centerMgmt.js).
 // price: null khi chưa có giá thật -> ẩn dòng giá trên trang, không ghi `offers` vào schema.
-// [[TODO: giá]] — điền số tiền thật (đồng/tháng) vào price của từng gói.
 export const pricingTiers: readonly { name: string; price: number | null }[] = [
-  { name: '1–50 học sinh', price: null },
-  { name: '51–100 học sinh', price: null },
-  { name: '101–200 học sinh', price: null },
-  { name: 'Trên 200 học sinh', price: null },
+  { name: '1–99 học sinh', price: 39000 },
+  { name: '100–299 học sinh', price: 37000 },
+  { name: '300–499 học sinh', price: 32000 },
+  { name: 'Từ 500 học sinh', price: 29000 },
 ]
-export const priceUnit = 'đồng/tháng'
+export const priceUnit = 'đồng/học sinh/tháng'
 
 // Trang /bang-gia
 export const pricingPage = {
   meta: {
     title: 'Bảng giá phần mềm quản lý trung tâm học thêm | Tiny Ant',
     description:
-      'Bảng giá Tiny Ant theo số học sinh: 1–50, 51–100, 101–200 và trên 200 học sinh. Dùng thử miễn phí trước khi đăng ký phần mềm quản lý trung tâm học thêm.',
+      'Bảng giá Tiny Ant: 29.000–39.000 đồng/học sinh/tháng, đông học sinh giá càng thấp. Dùng thử miễn phí phần mềm quản lý trung tâm học thêm.',
   },
   crumb: 'Bảng giá',
   lesson: 'Bảng giá',
   title: 'Bảng giá Tiny Ant theo số học sinh',
-  lead: 'Trung tâm chọn gói theo số học sinh đang theo học. Lớp nhỏ chọn gói nhỏ, không phải trả cho phần không dùng tới. Trước khi đăng ký, trung tâm được dùng thử miễn phí.',
-  tiersTitle: 'Bốn gói theo quy mô trung tâm',
+  lead: 'Trung tâm trả theo số học sinh đang theo học mỗi tháng. Trung tâm càng đông học sinh thì giá mỗi em càng thấp. Trước khi đăng ký, trung tâm được dùng thử miễn phí 1 tháng.',
+  tiersTitle: 'Bốn mức giá theo quy mô trung tâm',
   allFeatures: 'Tất cả tính năng',
-  tierNote: '[[TODO: xác nhận phân gói. Hiện ghi mọi gói đều có tất cả tính năng]]',
+  tierNote: 'Mức giá áp cho toàn bộ học sinh đang học. Ví dụ trung tâm 120 học sinh: 120 × 37.000 = 4.440.000 đồng/tháng.',
   tierCta: 'Dùng thử miễn phí',
-  includedLesson: 'Gói nào cũng có',
-  includedTitle: 'Tính năng có trong mọi gói',
+  includedLesson: 'Mức nào cũng có',
+  includedTitle: 'Tính năng có ở mọi mức giá',
   groups: [
     {
       title: 'Tuyển sinh',
@@ -529,15 +530,15 @@ export const pricingPage = {
     items: [
       {
         q: 'Dùng thử miễn phí thế nào?',
-        a: 'Anh/chị đăng ký dùng thử, Tiny Ant gọi lại trong 1 ngày làm việc để hướng dẫn bắt đầu. [[TODO: thời gian dùng thử]]',
+        a: 'Trung tâm được dùng thử miễn phí 1 tháng. Anh/chị đăng ký dùng thử, Tiny Ant gọi lại trong 1 ngày làm việc để hướng dẫn bắt đầu.',
       },
       {
         q: 'Thanh toán bằng cách nào?',
-        a: '[[TODO: cách thanh toán và chu kỳ thanh toán]]',
+        a: 'Anh/chị nhắn Zalo 0906490974, Tiny Ant sẽ hướng dẫn cách thanh toán.',
       },
       {
-        q: 'Số học sinh tăng thì có đổi gói được không?',
-        a: '[[TODO: chính sách đổi gói khi số học sinh thay đổi]]',
+        q: 'Số học sinh tăng hay giảm thì tính tiền thế nào?',
+        a: 'Tiny Ant chỉ tính học sinh đang học. Khi số học sinh sang mức mới, giá mỗi học sinh đổi theo mức đó từ tháng sau.',
       },
       {
         q: 'Có phải cài đặt gì không?',

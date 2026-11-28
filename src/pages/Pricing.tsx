@@ -15,7 +15,7 @@ const crumbs = [
   { name: p.crumb, href: pricingPath },
 ]
 
-// /bang-gia: 4 gói theo số học sinh (giá chờ điền), tính năng có trong mọi gói, FAQ, đăng ký.
+// /bang-gia: 4 mức giá theo số học sinh (đồng/học sinh/tháng), tính năng có ở mọi mức, FAQ, đăng ký.
 // SoftwareApplication ở đây tự có `offers` khi pricingTiers đã có giá thật (src/lib/structuredData.ts).
 export function Component() {
   return (

@@ -10,7 +10,7 @@ type Props = {
   className?: string
 }
 
-// 4 gói theo số học sinh, dùng ở trang chủ (rút gọn) và /bang-gia (đầy đủ)
+// 4 mức giá theo số học sinh, dùng ở trang chủ (rút gọn) và /bang-gia (đầy đủ)
 export default function PriceTiers({ heading: H = 'h3', extra, className = '' }: Props) {
   return (
     <ul className={`grid grid-cols-2 gap-3 lg:grid-cols-4 ${className}`}>

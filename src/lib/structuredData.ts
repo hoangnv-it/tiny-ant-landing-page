@@ -36,6 +36,12 @@ const offers = pricesReady
         name: t.name,
         price: t.price,
         priceCurrency: 'VND',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: t.price,
+          priceCurrency: 'VND',
+          unitText: 'học sinh/tháng',
+        },
         url: abs(pricingPath),
       })),
     }

@@ -137,9 +137,8 @@ for (const path of [...paths, '/404']) {
   for (const t of want) check(types.includes(t), `JSON-LD ${t}`)
   const ld = blocks[0][1]
   check(!/aggregateRating|"Review"/.test(ld), 'không có aggregateRating / Review')
-  check(!/"offers"/.test(ld) || !ld.includes('TODO'), 'không có offers khi giá còn TODO')
-
   const app = graph.find((n) => n['@type'] === 'SoftwareApplication')
+  check(!app?.offers || !JSON.stringify(app.offers).includes('TODO'), 'không có offers khi giá còn TODO')
   if (app)
     check(
       app.applicationCategory === 'EducationalApplication' && app.operatingSystem === 'Web',
