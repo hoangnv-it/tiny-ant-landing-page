@@ -13,9 +13,9 @@ const page: FeatureContent = {
     title: 'App học tập giúp học sinh lớp học thêm học đều mỗi ngày',
     lead: 'Học thêm chỉ hiệu quả khi con ôn bài đều giữa các buổi học. Nhưng nhiều em không biết hôm nay cần làm gì, ngại làm bài trên giấy, ôn không đúng chỗ còn yếu. Tiny Ant cho học sinh một màn hình “Hôm nay” rõ ràng, những nhiệm vụ ngắn và trò chơi nhỏ để việc học mỗi ngày nhẹ nhàng hơn.',
     media: {
-      kind: 'screen',
-      name: 'app-attendance',
-      alt: 'Màn hình Hôm nay của học sinh trong app Tiny Ant: nhiệm vụ hôm nay và bài cần làm trước',
+      kind: 'shot',
+      name: 'home',
+      alt: 'Màn hình Hôm nay của học sinh trong Tiny Ant: lời chào, việc cần làm, chuỗi ngày học',
     },
   },
   pains: {
@@ -38,6 +38,47 @@ const page: FeatureContent = {
       points: ['Bài cần làm và hạn nộp.', 'Nhiệm vụ 5 phút mỗi ngày.'],
     },
     {
+      id: 'luyen-kieu-cham',
+      title: 'Mỗi màn một câu, chạm để trả lời, chấm ngay',
+      text: [
+        'Bài luyện hiện từng câu một. Con chạm để chọn đáp án, xếp từ thành câu, chọn Đúng hay Sai, gần như không phải gõ phím. Trả lời xong là biết đúng sai ngay, kèm giải thích tiếng Việt.',
+        'Câu sai được đưa lại cuối buổi để làm lại. Bài dài tự chia thành các phần khoảng 4 phút, hợp với các em khó ngồi lâu.',
+      ],
+      points: ['Chạm để trả lời, ít phải gõ phím.', 'Chấm ngay, có giải thích tiếng Việt.', 'Mỗi phần khoảng 4 phút.'],
+      media: {
+        kind: 'shot',
+        name: 'practice',
+        alt: 'Màn làm bài trong Tiny Ant: chọn nghĩa đúng của từ “channel”, chấm ngay và có giải thích',
+      },
+    },
+    {
+      id: 'hanh-trinh-kien-nho',
+      title: 'Hành trình Kiến Nhỏ: bản đồ học Tiếng Anh có cốt truyện',
+      text: [
+        'Con đi cùng Kiến Nhỏ qua từng chặng trên bản đồ, mỗi chặng là một phần của Unit trong sách Tiếng Anh. Qua chặng thì mở chặng mới, có sao và quà.',
+        'Hiện có Hành trình cho lớp 6 và lớp 8, đang làm thêm các lớp khác.',
+      ],
+      media: {
+        kind: 'shot',
+        name: 'journey',
+        alt: 'Bản đồ Hành trình Kiến Nhỏ trong Tiny Ant: các chặng học Tiếng Anh theo Unit',
+      },
+    },
+    {
+      id: 'nong-trai-ban-be',
+      title: 'Nông trại kiến thức, rương báu và bạn bè',
+      text: [
+        'Học xong bài, con nhận hạt giống để trồng, tưới và thu hoạch trong Nông trại kiến thức. Mỗi ngày có thử thách mới và rương báu để mở.',
+        'Con hẹn học cùng bạn, song đấu, chăm vườn chung và thi đua lớp đấu lớp. Giao diện tự đổi theo tuổi: lớp 1–5, lớp 6–9 và lớp 10–12.',
+      ],
+      points: ['Nông trại kiến thức.', 'Thử thách hôm nay, rương báu.', 'Hẹn học cùng, song đấu, lớp đấu lớp.'],
+      media: {
+        kind: 'shot',
+        name: 'farm',
+        alt: 'Nông trại kiến thức trong Tiny Ant: ô đất trồng cây bằng hạt giống nhận được khi học',
+      },
+    },
+    {
       id: 'chuoi-ngay-huy-hieu',
       title: 'Chuỗi ngày học, huy hiệu và bảng xếp hạng cùng lớp',
       text: [
@@ -49,7 +90,11 @@ const page: FeatureContent = {
         'Biệt danh, bảng xếp hạng cùng lớp.',
         'Nhật ký học tập, khen thưởng khi làm tốt.',
       ],
-      media: { kind: 'illustration', name: 'hero-kids' },
+      media: {
+        kind: 'shot',
+        name: 'friends',
+        alt: 'Trang Bạn bè trong Tiny Ant: hẹn học cùng và thử thách của lớp',
+      },
     },
     {
       id: 'luyen-cau-sai',
@@ -71,7 +116,6 @@ const page: FeatureContent = {
         '“Bắt người ngoài hành tinh”.',
         'Thẻ phản xạ có phát âm.',
       ],
-      media: { kind: 'todo', label: '[[TODO: ảnh chụp màn hình game từ vựng]]' },
     },
   ],
   howTo: {

@@ -2,7 +2,7 @@ import Button from '../components/Button'
 import Container from '../components/Container'
 import Icon from '../components/icons'
 import PageHero from '../components/PageHero'
-import PaperCard from '../components/PaperCard'
+import Card from '../components/Card'
 import PriceTiers from '../components/PriceTiers'
 import SectionTitle from '../components/SectionTitle'
 import Seo from '../components/Seo'
@@ -49,57 +49,57 @@ export function Component() {
             className="mt-6"
             extra={(i) => (
               <>
-                <p className="mt-3 flex items-center justify-center gap-1.5 text-sm font-semibold text-ink">
-                  <Icon name="check" className="size-4" />
+                <p className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-success-ink">
+                  <Icon name="checkCircle" className="size-4" />
                   {p.allFeatures}
                 </p>
                 <Button
                   href={demoAnchor}
                   size="sm"
                   data-position={`bang-gia-goi-${i + 1}`}
-                  className="mt-4"
+                  className="mt-4 w-full"
                 >
                   {p.tierCta}
                 </Button>
               </>
             )}
           />
-          <p className="mt-4 font-mono text-sm text-text">{p.tierNote}</p>
+          <p className="mt-4 text-sm text-ink-2">{p.tierNote}</p>
         </section>
       </Container>
 
       <Container className="pb-section">
         <section id="tinh-nang" aria-labelledby="tinh-nang-title">
-          <SectionTitle id="tinh-nang-title" lesson={p.includedLesson}>
+          <SectionTitle id="tinh-nang-title" eyebrow={p.includedLesson}>
             {p.includedTitle}
           </SectionTitle>
           <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {p.groups.map((g) => (
-              <PaperCard as="li" key={g.title} className="flex flex-col p-5 shadow-card">
-                <h3 className="font-heading text-h3 font-bold">{g.title}</h3>
+              <Card as="li" key={g.title} className="flex flex-col p-5">
+                <h3 className="text-h3">{g.title}</h3>
                 <ul className="mt-3 flex flex-1 flex-col gap-2">
                   {g.items.map((it) => (
-                    <li key={it} className="flex gap-2.5 text-sm leading-relaxed text-text">
-                      <Icon name="checkCircle" className="mt-0.5 size-4 shrink-0 text-ink-500" />
+                    <li key={it} className="flex gap-2.5 text-sm leading-relaxed text-ink">
+                      <Icon name="checkCircle" className="mt-0.5 size-4 shrink-0 text-brand-bright" />
                       {it}
                     </li>
                   ))}
                 </ul>
                 <a
                   href={g.href}
-                  className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink hover:underline"
+                  className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-ink hover:underline"
                 >
                   {p.groupLink}
                   <span className="sr-only">: {g.title}</span>
                   <Icon name="arrowForward" className="size-4" />
                 </a>
-              </PaperCard>
+              </Card>
             ))}
           </ul>
         </section>
       </Container>
 
-      <FaqCtaSheet faq={{ lesson: subpage.faqLesson, title: p.faq.title, items: p.faq.items }} />
+      <FaqCtaSheet faq={{ eyebrow: subpage.faqLesson, title: p.faq.title, items: p.faq.items }} />
     </>
   )
 }

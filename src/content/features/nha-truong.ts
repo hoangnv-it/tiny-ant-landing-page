@@ -12,7 +12,11 @@ const page: FeatureContent = {
     lesson: 'Nhà trường',
     title: 'Phần mềm giao bài, chấm bài cho giáo viên trường',
     lead: 'Một giáo viên trường dạy nhiều lớp, mỗi lớp vài chục em. Soạn, giao, thu và chấm bài chiếm rất nhiều giờ, mà vẫn khó biết em nào chưa làm. Tiny Ant giúp giáo viên giao bài một lần cho cả lớp, biết ngay ai chưa nộp, và để bài kiểm tra tự chấm.',
-    media: { kind: 'illustration', name: 'hero-school' },
+    media: {
+      kind: 'shot',
+      name: 'today',
+      alt: 'Trang Hôm nay của giáo viên trong Tiny Ant: buổi dạy, bài đến hạn và số em đã nộp',
+    },
   },
   pains: {
     title: 'Giao bài cho nhiều lớp: quen nhưng mệt',
@@ -65,15 +69,20 @@ const page: FeatureContent = {
         'Đoạn văn dùng chung giữ nguyên trên màn hình.',
         'Giáo viên bật/tắt làm lại và xem đáp án.',
       ],
-      media: { kind: 'illustration', name: 'problem-teacher' },
+      media: {
+        kind: 'shot',
+        name: 'practice',
+        alt: 'Màn làm bài trong Tiny Ant: mỗi màn một câu, chấm ngay và có giải thích',
+      },
     },
     {
       id: 'thu-vien-bai',
       title: 'Thư viện bài dùng chung theo môn và khối',
       text: [
         'Thư viện có bài học, bài tập và đề kiểm tra theo từng môn, từng khối. Giáo viên sửa lại cho hợp với lớp mình, đính kèm file Google Drive khi cần.',
+        'Có sẵn bộ đề Tiếng Anh lớp 6 và lớp 8 ba mức, chuyên đề Khoa học tự nhiên lớp 6 và lớp 8 bám chương trình. Điểm các bài gom vào bảng điểm của lớp.',
       ],
-      media: { kind: 'illustration', name: 'library-books' },
+      media: { kind: 'art', name: 'mon-khtn' },
     },
   ],
   howTo: {

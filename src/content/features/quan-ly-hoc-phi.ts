@@ -12,7 +12,11 @@ const page: FeatureContent = {
     lesson: 'Học phí',
     title: 'Phần mềm quản lý học phí cho trung tâm học thêm',
     lead: 'Thu học phí là việc chủ trung tâm nào cũng ngại. Nhắc thì sợ phụ huynh phật lòng, không nhắc thì cuối tháng thiếu tiền. Phụ huynh chuyển khoản thì lại phải dò sao kê từng dòng mới biết em nào đã đóng. Tiny Ant gom việc thu, nhắc và đối soát học phí vào một chỗ, làm ngay trên điện thoại.',
-    media: { kind: 'illustration', name: 'problem-center' },
+    media: {
+      kind: 'shot',
+      name: 'fees',
+      alt: 'Màn hình Học phí trong Tiny Ant: phiếu thu theo tháng, theo buổi, theo gói, khoản thu lẻ và trạng thái đã đóng',
+    },
   },
   pains: {
     title: 'Thu học phí bằng sổ và tin nhắn: quen nhưng mệt',
@@ -26,16 +30,26 @@ const page: FeatureContent = {
   sections: [
     {
       id: 'muc-hoc-phi',
-      title: 'Học phí theo tháng: một mức chung, sửa riêng từng lớp',
+      title: 'Học phí theo tháng, theo buổi hoặc theo gói buổi',
       text: [
         'Trung tâm đặt một mức học phí mặc định cho cả trung tâm. Lớp nào có mức khác, ví dụ lớp ôn thi hay lớp kèm nhóm nhỏ, thì sửa riêng cho lớp đó. Không phải nhập lại học phí cho từng em ở từng lớp.',
-        'Học phí tính theo tháng. Mỗi tháng mở ra là thấy em nào đã đóng, em nào còn thiếu, không cần cộng trừ trong sổ.',
+        'Mỗi lớp chọn cách thu hợp với mình: theo tháng, theo số buổi đã học, hoặc theo gói buổi (ví dụ gói 12 buổi). Có thêm khoản thu lẻ như tiền sách, tiền tài liệu. Mở ra là thấy em nào đã đóng, em nào còn thiếu, không cần cộng trừ trong sổ.',
       ],
       points: [
         'Một mức mặc định cho cả trung tâm.',
         'Sửa riêng mức học phí cho từng lớp khi cần.',
+        'Thu theo tháng, theo buổi hoặc theo gói buổi; thêm khoản thu lẻ.',
         'Xem tình trạng đóng tiền theo tháng của từng học sinh.',
       ],
+    },
+    {
+      id: 'huy-buoi-vang-co-phep',
+      title: 'Huỷ buổi, vắng có phép: dạy bù hoặc trừ tiền',
+      text: [
+        'Thầy cô ốm, trung tâm nghỉ lễ: khi huỷ một buổi, trung tâm chọn dạy bù vào buổi khác hoặc trừ tiền buổi đó cho cả lớp. Phụ huynh nhận báo huỷ buổi ngay.',
+        'Với học phí theo buổi hoặc theo gói, trung tâm tự chọn có trừ tiền buổi học sinh vắng có phép hay không. Cách tính rõ ràng từ đầu, không phải giải thích lại với từng nhà.',
+      ],
+      points: ['Huỷ buổi: chọn dạy bù hoặc trừ tiền.', 'Tuỳ chọn trừ tiền buổi vắng có phép.'],
     },
     {
       id: 'bien-lai-nhac-hoc-phi',
@@ -45,7 +59,6 @@ const page: FeatureContent = {
         'Đến kỳ đóng học phí, Tiny Ant tự động nhắc học phí. Thầy cô không phải soạn tin nhắn cho từng nhà, cũng bớt những cuộc trò chuyện khó nói về tiền. Phụ huynh nhận lời nhắc rõ ràng, đúng lúc.',
       ],
       points: ['Biên lai cho mỗi lần thu tiền.', 'Tự động nhắc học phí, không cần nhắn tay.'],
-      media: { kind: 'todo', label: '[[TODO: ảnh chụp màn hình biên lai thu tiền]]' },
     },
     {
       id: 'doi-soat-chuyen-khoan',
@@ -58,7 +71,6 @@ const page: FeatureContent = {
         'Không còn dò sao kê bằng mắt từng dòng.',
         'Biết khoản chuyển khoản nào đã khớp với học phí.',
       ],
-      media: { kind: 'todo', label: '[[TODO: ảnh chụp màn hình đối soát sao kê]]' },
     },
     {
       id: 'phu-huynh-xem-hoc-phi',
@@ -67,7 +79,11 @@ const page: FeatureContent = {
         'Phụ huynh có tài khoản riêng, trong đó có tab Học phí. Mở ra là thấy tình trạng đóng tiền của con, không cần nhắn hỏi trung tâm.',
         'Thầy cô bớt được một loại tin nhắn, phụ huynh thấy mọi thứ minh bạch. Cả hai bên đều nhẹ nhõm hơn mỗi kỳ đóng học phí.',
       ],
-      media: { kind: 'illustration', name: 'tab-parent' },
+      media: {
+        kind: 'shot',
+        name: 'parent',
+        alt: 'Màn hình tổng quan của phụ huynh trong Tiny Ant: việc cần chú ý, lịch học, kết quả tuần',
+      },
     },
   ],
   howTo: {

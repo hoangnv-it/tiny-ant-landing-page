@@ -1,5 +1,5 @@
 import Container from '../components/Container'
-import PaperCard from '../components/PaperCard'
+import Card from '../components/Card'
 import SectionTitle from '../components/SectionTitle'
 import { home } from '../content/vi'
 
@@ -14,16 +14,16 @@ export default function Testimonials() {
   return (
     <Container className="pb-section">
       <section id="cam-nhan" aria-labelledby="cam-nhan-title">
-        <SectionTitle id="cam-nhan-title" lesson={testimonials.lesson}>
+        <SectionTitle id="cam-nhan-title" eyebrow={testimonials.eyebrow}>
           {testimonials.title}
         </SectionTitle>
         <ul className="mt-7 grid gap-4 md:grid-cols-3">
           {testimonials.items.map((t, i) => (
-            <PaperCard as="li" key={i} className="flex flex-col p-5 shadow-card">
-              <blockquote className="flex-1 leading-relaxed text-text">“{t.quote}”</blockquote>
+            <Card as="li" key={i} className="flex flex-col p-5">
+              <blockquote className="flex-1 leading-relaxed text-ink">“{t.quote}”</blockquote>
               <p className="mt-4 font-semibold text-ink">{t.name}</p>
-              <p className="text-sm text-text-muted">{t.center}</p>
-            </PaperCard>
+              <p className="text-sm text-ink-2">{t.center}</p>
+            </Card>
           ))}
         </ul>
       </section>

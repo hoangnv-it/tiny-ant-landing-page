@@ -1,39 +1,26 @@
 import { useRef } from 'react'
 import { Head } from 'vite-react-ssg'
-import bitterLatin700 from '@fontsource/bitter/files/bitter-latin-700-normal.woff2?url'
-import bitterViet700 from '@fontsource/bitter/files/bitter-vietnamese-700-normal.woff2?url'
-import ArtPicture from '../components/ArtPicture'
+import fontLatin700 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff2?url'
+import fontViet700 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff2?url'
+import { art } from '../components/art'
+import BrowserFrame from '../components/BrowserFrame'
 import Button from '../components/Button'
-import { findIllustration } from '../components/illustrations'
+import Container from '../components/Container'
+import Icon from '../components/icons'
+import Img from '../components/Img'
 import PhoneFrame from '../components/PhoneFrame'
+import { Eyebrow } from '../components/SectionTitle'
+import { desktopShots, phoneShots } from '../components/shots'
 import ZaloButton from '../components/ZaloButton'
-import { findScreen } from '../components/screens'
-// Bản rất nhỏ của hero-kids cho nền mờ 20% trên mobile (cùng file với slot hero-kids trong illustrations.ts)
-import kidsSmall from '../assets/illustrations/Watercolor Schooldays Under Green Leaves.webp?w=240&responsive'
 import { demoAnchor, heroVideoUrl, home } from '../content/vi'
 
 const { hero } = home
-
-const kids = findIllustration('hero-kids')
-const school = findIllustration('hero-school')
-const attendance = findScreen('app-attendance')
-const parentToday = findScreen('app-parent-today')
-
-const DESKTOP = '(min-width: 1280px)'
-const MOBILE = '(max-width: 1279px)'
-const KIDS_SIZES = '30vw'
-const KIDS_SMALL_SIZES = '240px'
-const SCHOOL_SIZES = '38vw'
-const PHONE_SIZES = '(min-width: 768px) 224px, 42vw'
+const DESKTOP_SIZES = '(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 88vw'
+const PHONE_SIZES = '(min-width: 1024px) 180px, 34vw'
 
 /** <link rel=preload> cho bản AVIF của ảnh hero */
-function preloadImage(
-  pic: ResponsivePicture | undefined,
-  sizes: string,
-  media?: string,
-  high = false,
-) {
-  const srcSet = pic?.sources.avif
+function preloadImage(pic: ResponsivePicture, sizes: string, high = false) {
+  const srcSet = pic.sources.avif
   if (!srcSet) return null
   return (
     <link
@@ -42,126 +29,84 @@ function preloadImage(
       type="image/avif"
       imageSrcSet={srcSet}
       imageSizes={sizes}
-      media={media}
       {...(high ? { fetchpriority: 'high' } : {})}
     />
   )
 }
 
+// Hero: khung nền trời (hero-sky) bo lớn như thẻ chào của app. Trái: chữ + nút. Phải: ảnh Tổng quan
+// trên máy tính chồng ảnh điện thoại của học sinh, Kiến Nhỏ chỉ tay đứng cạnh.
 export default function Hero() {
   return (
-    <section id="hero" className="relative overflow-hidden">
+    <section id="hero" className="pt-4 lg:pt-6">
       <Head>
-        <link rel="preload" as="font" type="font/woff2" href={bitterLatin700} crossOrigin="" />
-        <link rel="preload" as="font" type="font/woff2" href={bitterViet700} crossOrigin="" />
-        {preloadImage(kids, KIDS_SIZES, DESKTOP, true)}
-        {preloadImage(kidsSmall, KIDS_SMALL_SIZES, MOBILE, true)}
-        {preloadImage(school, SCHOOL_SIZES, DESKTOP)}
-        {preloadImage(attendance, PHONE_SIZES)}
-        {preloadImage(parentToday, PHONE_SIZES)}
+        <link rel="preload" as="font" type="font/woff2" href={fontLatin700} crossOrigin="" />
+        <link rel="preload" as="font" type="font/woff2" href={fontViet700} crossOrigin="" />
+        {preloadImage(desktopShots.overview, DESKTOP_SIZES, true)}
+        {preloadImage(phoneShots.home, PHONE_SIZES)}
       </Head>
+      <Container>
+        <div className="relative overflow-hidden rounded-hero border border-hero-sky bg-hero-sky/45 px-5 pt-8 pb-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+            <div className="min-w-0">
+              <Eyebrow className="bg-white">{hero.eyebrow}</Eyebrow>
+              <h1 className="text-h1 lg:text-[2.5rem] lg:leading-[1.15] xl:text-[2.875rem]">
+                {hero.titleLines.map((line) => (
+                  <span key={line}>{line} </span>
+                ))}
+                <span className="text-brand-ink">{hero.titleAccent}</span>
+              </h1>
+              <p className="mt-5 text-lead text-ink-2 lg:text-lead-lg">{hero.lead}</p>
 
-      {/* hero-kids — dưới xl: nền mờ 20% góc phải (bản 240px).
-          Từ xl: trọn ảnh khổ ngang, rộng 30vw, neo đáy, lấn mép trái 7vw; mờ dần mép trên và mép phải */}
-      {kids && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-4 -right-16 h-[26rem] w-[70vw] max-w-md [mask-image:linear-gradient(to_bottom,black_55%,transparent),linear-gradient(to_right,transparent,black_35%)] [mask-composite:intersect] opacity-20 xl:top-auto xl:right-auto xl:bottom-0 xl:-left-[7vw] xl:h-auto xl:w-[30vw] xl:max-w-none xl:[mask-image:linear-gradient(to_bottom,transparent,black_18%),linear-gradient(to_left,transparent,black_22%)] xl:opacity-100"
-        >
-          <ArtPicture
-            large={kids}
-            media={DESKTOP}
-            largeSizes={KIDS_SIZES}
-            small={kidsSmall}
-            smallSizes={KIDS_SMALL_SIZES}
-            pictureClassName="block h-full xl:h-auto"
-            className="print-img h-full w-full object-contain object-top xl:h-auto"
-          />
-        </div>
-      )}
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button href={demoAnchor.slice(1)} data-position="hero">
+                  {hero.primaryCta}
+                  <Icon name="arrowForward" className="size-5" />
+                </Button>
+                <ZaloButton position="hero" />
+                {heroVideoUrl && <VideoButton />}
+              </div>
 
-      {/* Máy tính: hero-school đúng tỉ lệ, neo góc dưới phải; viền trái và trên mờ vào nền */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 hidden w-[38vw] [mask-image:linear-gradient(to_right,transparent,black_25%),linear-gradient(to_bottom,transparent,black_20%)] [mask-composite:intersect] xl:block"
-      >
-        {school && (
-          <ArtPicture
-            large={school}
-            media={DESKTOP}
-            largeSizes={SCHOOL_SIZES}
-            pictureClassName="block"
-            className="print-img h-auto w-full"
-          />
-        )}
-      </div>
+              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-ink">
+                {hero.points.map((p) => (
+                  <li key={p} className="flex items-center gap-1.5">
+                    <Icon name="checkCircle" className="size-5 text-success" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 flex items-start gap-2 text-sm text-ink-2">
+                <Icon name="devices" className="mt-0.5 size-5 shrink-0" />
+                {hero.note}
+              </p>
+            </div>
 
-      <div className="relative grid gap-10 px-4 pt-10 pb-section md:px-6 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-8 xl:min-h-hero xl:grid-cols-[20fr_42fr_38fr] xl:gap-0 xl:px-0 xl:py-0">
-        {/* Máy tính: cột trống nhường chỗ cho hero-kids */}
-        <div aria-hidden="true" className="hidden xl:block" />
-
-        <div className="max-w-xl xl:max-w-none xl:self-center xl:px-8 xl:py-14">
-          <h1 className="text-h1 font-bold md:text-h1-lg lg:text-h1-hero">
-            {hero.titleLines.map((line) => (
-              <span key={line} className="xl:block xl:whitespace-nowrap">
-                {line}{' '}
-              </span>
-            ))}
-            <span className="text-accent-red xl:block xl:whitespace-nowrap">
-              {hero.titleAccent}
-            </span>
-          </h1>
-          <p className="mt-5 text-lead xl:max-w-[34rem]">{hero.lead}</p>
-
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button href={demoAnchor.slice(1)} data-position="hero">
-              {hero.primaryCta}
-            </Button>
-            <ZaloButton position="hero" />
-            {heroVideoUrl && <VideoButton />}
-          </div>
-
-          <p className="mt-5 flex items-center gap-2 text-sm text-text-muted">
-            <DevicesIcon />
-            {hero.note}
-          </p>
-        </div>
-
-        {/* 2 điện thoại chồng lệch, đặt trên hero-school (hero-school chỉ hiện từ xl) */}
-        <div className="relative flex items-center justify-center lg:pr-4 xl:justify-start xl:pr-0">
-          <div className="relative flex items-start py-4 xl:ml-2 xl:py-8">
-            <PhoneFrame
-              src={attendance}
-              alt={hero.attendanceAlt}
-              placeholder="app-attendance"
-              sizes={PHONE_SIZES}
-              priority
-              className="relative z-10 w-[42vw] max-w-phone -rotate-4 md:w-phone xl:w-48"
-            />
-            <PhoneFrame
-              src={parentToday}
-              alt={hero.parentAlt}
-              sizes={PHONE_SIZES}
-              priority
-              className="-ml-[12vw] w-[40vw] max-w-phone translate-y-[-6%] rotate-5 md:-ml-16 md:w-52 xl:-ml-12 xl:w-44"
-            />
+            <div className="relative pb-6 sm:pb-10 lg:pb-12">
+              <BrowserFrame
+                src={desktopShots.overview}
+                alt={hero.overviewAlt}
+                sizes={DESKTOP_SIZES}
+                priority
+                className="mr-[18%] lg:mr-[14%]"
+              />
+              <PhoneFrame
+                src={phoneShots.home}
+                alt={hero.phoneAlt}
+                sizes={PHONE_SIZES}
+                className="absolute right-0 bottom-0 w-[34%] max-w-48"
+              />
+              <Img
+                src={art['kien-chi-tay']}
+                alt=""
+                sizes="120px"
+                pictureClassName="absolute -bottom-2 left-[-4%] hidden w-[22%] max-w-32 sm:block"
+                className="h-auto w-full"
+              />
+            </div>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
-  )
-}
-
-function DevicesIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-5 shrink-0" aria-hidden="true" fill="none">
-      <path
-        d="M4 6h13v2M4 6v9h9M2 18h11M16 10h5v10h-5z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-    </svg>
   )
 }
 
@@ -180,9 +125,7 @@ function VideoButton() {
   return (
     <>
       <Button variant="outline" onClick={open}>
-        <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
-          <path d="M8 5v14l11-7z" fill="currentColor" />
-        </svg>
+        <Icon name="play" className="size-5" />
         {hero.secondaryCta}
       </Button>
       <dialog
@@ -198,12 +141,7 @@ function VideoButton() {
         >
           {hero.videoClose}
         </button>
-        <iframe
-          ref={frame}
-          title={hero.secondaryCta}
-          className="aspect-video w-full"
-          allow="autoplay; fullscreen"
-        />
+        <iframe ref={frame} title={hero.secondaryCta} className="aspect-video w-full" allow="autoplay; fullscreen" />
       </dialog>
     </>
   )

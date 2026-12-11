@@ -1,57 +1,48 @@
-import Illustration from './Illustration'
-import type { IllustrationName } from './illustrations'
+import { art, type ArtName } from './art'
+import BrowserFrame from './BrowserFrame'
+import Img from './Img'
 import PhoneFrame from './PhoneFrame'
-import { findScreen, type ScreenName } from './screens'
+import { desktopShots, isDesktopShot, phoneShots, type ShotName } from './shots'
 
-/** Ảnh đi kèm một khối nội dung: tranh minh hoạ (trang trí), ảnh chụp app, hoặc khung chờ ảnh thật. */
-export type MediaSpec =
-  | { kind: 'illustration'; name: IllustrationName }
-  | { kind: 'screen'; name: ScreenName; alt: string }
-  // Chưa có ảnh: khung cố định tỉ lệ (không xô lệch bố cục khi thay ảnh thật), ghi rõ ảnh cần chụp
-  | { kind: 'todo'; label: string; ratio?: string }
+/** Ảnh đi kèm một khối nội dung: ảnh chụp app thật, hoặc hình Kiến Nhỏ / minh hoạ của app (trang trí). */
+export type MediaSpec = { kind: 'shot'; name: ShotName; alt: string } | { kind: 'art'; name: ArtName }
 
 type Props = {
   media: MediaSpec
   /** Ảnh trên màn hình đầu (hero): tải ngay */
   priority?: boolean
-  sizes?: string
   className?: string
 }
 
-// Tranh: khung ảnh dán vở (viền giấy, nghiêng nhẹ). Ảnh app: khung điện thoại.
-export default function Media({
-  media,
-  priority,
-  sizes = '(min-width: 1024px) 40vw, 90vw',
-  className = '',
-}: Props) {
-  if (media.kind === 'screen') {
+// Ảnh máy tính: khung trình duyệt. Ảnh điện thoại: khung điện thoại. Hình: đặt giữa trên nền brand-soft.
+export default function Media({ media, priority, className = '' }: Props) {
+  if (media.kind === 'shot') {
+    if (isDesktopShot(media.name)) {
+      return (
+        <BrowserFrame
+          src={desktopShots[media.name]}
+          alt={media.alt}
+          priority={priority}
+          sizes="(min-width: 1280px) 620px, (min-width: 1024px) 48vw, 92vw"
+          className={className}
+        />
+      )
+    }
     return (
       <div className={`flex justify-center ${className}`}>
         <PhoneFrame
-          src={findScreen(media.name)}
+          src={phoneShots[media.name]}
           alt={media.alt}
-          placeholder={media.name}
-          sizes="(min-width: 768px) 208px, 52vw"
           priority={priority}
-          className="w-[52vw] max-w-52 rotate-2"
+          sizes="(min-width: 768px) 260px, 64vw"
+          className="w-[64vw] max-w-65"
         />
       </div>
     )
   }
-  // Chưa có ảnh thật: không vẽ gì (không để lộ khung chờ cho khách)
-  if (media.kind === 'todo') return null
   return (
-    <div
-      className={`rotate-1 rounded-[1.25rem] border border-border bg-caption p-2 shadow-card ${className}`}
-    >
-      <Illustration
-        name={media.name}
-        sizes={sizes}
-        priority={priority}
-        pictureClassName="block"
-        className="print-frame aspect-[4/3] h-auto w-full object-cover"
-      />
+    <div className={`grid min-h-64 place-items-center rounded-card bg-brand-soft p-8 ${className}`}>
+      <Img src={art[media.name]} alt="" sizes="200px" className="h-48 w-auto" priority={priority} />
     </div>
   )
 }

@@ -49,7 +49,7 @@ export default function Header() {
   return (
     <header
       onKeyDown={onKeyDown}
-      className="sticky top-0 z-40 bg-paper/95 shadow-header backdrop-blur-sm"
+      className="sticky top-0 z-40 bg-white shadow-header"
     >
       <Container className="flex h-header items-center gap-4">
         <Logo priority />
@@ -72,16 +72,16 @@ export default function Header() {
               <ul
                 id="menu-tinh-nang"
                 data-open={featOpen ? '' : undefined}
-                className="nav-dropdown absolute top-full left-1/2 z-50 w-80 -translate-x-1/2 rounded-caption border border-border bg-card p-2 shadow-card"
+                className="nav-dropdown absolute top-full left-1/2 z-50 grid w-[38rem] -translate-x-1/2 grid-cols-2 gap-1 rounded-card border border-line bg-white p-2 shadow-floating"
               >
                 {featurePages.map((l) => (
                   <li key={l.href}>
                     <a
                       href={l.href}
-                      className="block rounded-panel px-3 py-2.5 hover:bg-paper-dark"
+                      className="block h-full rounded-xl px-3 py-2.5 hover:bg-row-hover"
                     >
                       <span className="block font-semibold text-ink">{l.label}</span>
-                      <span className="block text-text-muted">{l.desc}</span>
+                      <span className="block text-ink-2">{l.desc}</span>
                     </a>
                   </li>
                 ))}
@@ -110,7 +110,7 @@ export default function Header() {
           <button
             ref={toggle}
             type="button"
-            className="js-only -mr-2 grid size-11 place-items-center rounded-full text-ink hover:bg-paper-dark lg:hidden"
+            className="js-only -mr-2 grid size-11 place-items-center rounded-full text-ink hover:bg-row-hover lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? nav.menuClose : nav.menuOpen}
@@ -131,22 +131,22 @@ export default function Header() {
         id="mobile-menu"
         aria-label={nav.label}
         data-open={open ? '' : undefined}
-        className="mobile-menu bg-paper lg:hidden"
+        className="mobile-menu bg-white lg:hidden"
       >
         {/* Lớp bọc co về cao 0 khi đóng (cắt cả viền và padding của danh sách) */}
         <div>
           <Container
             as="ul"
-            className="flex max-h-[calc(100dvh-var(--spacing-header))] flex-col overflow-y-auto border-t border-border py-2"
+            className="flex max-h-[calc(100dvh-var(--spacing-header))] flex-col overflow-y-auto border-t border-line py-2"
           >
             <li>
-              <p className="pt-3 pb-1 text-xs font-bold tracking-wide text-text-muted uppercase">
+              <p className="pt-3 pb-1 text-xs font-bold tracking-wide text-ink-2 uppercase">
                 {nav.featuresLabel}
               </p>
-              <ul className="border-l-2 border-border pl-4">
+              <ul className="border-l-2 border-line pl-4">
                 {featurePages.map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} onClick={close} className={`block py-2.5 ${linkClass}`}>
+                    <a href={l.href} onClick={close} className={`block py-3 ${linkClass}`}>
                       {l.label}
                     </a>
                   </li>

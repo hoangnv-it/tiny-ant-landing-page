@@ -13,9 +13,9 @@ const page: FeatureContent = {
     title: 'Báo cáo học tập cho phụ huynh, như sổ liên lạc điện tử',
     lead: 'Phụ huynh nào cũng muốn biết con học thế nào. Nhưng nếu thầy cô phải nhắn từng nhà sau mỗi buổi học thì không đủ thời gian. Tiny Ant gửi thông tin tới phụ huynh đúng lúc: báo vắng tức thì, tóm tắt buổi tối và báo cáo học tập mỗi tuần. Thầy cô dạy, Tiny Ant lo phần báo tin.',
     media: {
-      kind: 'screen',
-      name: 'app-parent-today',
-      alt: 'Màn hình tổng quan dành cho phụ huynh trong app Tiny Ant',
+      kind: 'shot',
+      name: 'parent',
+      alt: 'Màn hình tổng quan của phụ huynh trong Tiny Ant: việc cần chú ý, lịch học hôm nay, kết quả tuần này',
     },
   },
   pains: {
@@ -39,24 +39,21 @@ const page: FeatureContent = {
     },
     {
       id: 'bao-cao-hang-tuan',
-      title: 'Báo cáo học tập hằng tuần',
+      title: 'Báo cáo học tập hằng tuần và nhận xét tháng',
       text: [
         'Mỗi tuần, phụ huynh có báo cáo học tập của con: số ngày học, số bài đã được giao và đã nộp, bài nộp trễ, điểm theo từng môn.',
         'Nhìn một màn hình là biết tuần này con học đều hay chưa, môn nào đang tiến bộ, mà không cần nhắn hỏi thầy cô.',
+        'Cuối tháng, giáo viên gửi nhận xét tháng cho từng em. Phụ huynh đọc ngay trong Tiny Ant, không lẫn vào tin nhắn nhóm.',
       ],
-      media: {
-        kind: 'screen',
-        name: 'app-parent-report',
-        alt: 'Màn hình báo cáo tuần dành cho phụ huynh: ngày học, bài đã nộp, nộp trễ, điểm theo môn',
-      },
     },
     {
       id: 'theo-doi-cua-con',
       title: 'Xem bài tập, hạn nộp, điểm và lịch học của con',
       text: [
-        'Phụ huynh có tài khoản riêng. Trong đó có bài tập và hạn nộp của con, điểm số, lịch học, và tab Học phí để xem tình trạng đóng tiền.',
+        'Phụ huynh có tài khoản riêng. Trong đó có bài tập và hạn nộp của con, điểm số, lịch học theo lưới giờ trong tuần, và tab Học phí để xem tình trạng đóng tiền.',
+        'Mọi tin của trung tâm (thông báo lớp, huỷ buổi, bài mới) nằm trong hộp thông báo có chuông, không trôi mất như tin nhắn.',
       ],
-      points: ['Bài tập và hạn nộp.', 'Điểm và lịch học.', 'Tình trạng học phí của con.'],
+      points: ['Bài tập và hạn nộp.', 'Điểm và lịch học theo giờ.', 'Tình trạng học phí của con.', 'Hộp thông báo của trung tâm.'],
     },
     {
       id: 'dong-hanh-cung-con',
@@ -64,8 +61,13 @@ const page: FeatureContent = {
       text: [
         'Phụ huynh nhắc con làm bài ngay trong Tiny Ant. Khi con làm tốt, phụ huynh gửi lời khen, hiện thành banner động trên màn hình của con.',
         'Tiny Ant cũng gợi ý tài liệu mới theo khối của con, để phụ huynh biết con có thể ôn thêm gì.',
+        'Ở nhà, bố mẹ còn có thể giao việc nhà và để con tích tiền vào Heo đất ngay trong Tiny Ant.',
       ],
-      media: { kind: 'illustration', name: 'tab-parent' },
+      media: {
+        kind: 'shot',
+        name: 'home',
+        alt: 'Màn hình Hôm nay của con trong Tiny Ant: việc cần làm, chuỗi ngày học, mục tiêu',
+      },
     },
     {
       id: 'dung-chung-dien-thoai',

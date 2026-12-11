@@ -1,7 +1,9 @@
 import Button from '../components/Button'
 import Container from '../components/Container'
 import Icon from '../components/icons'
-import { LessonTag } from '../components/SectionTitle'
+import { art } from '../components/art'
+import Img from '../components/Img'
+import { Eyebrow } from '../components/SectionTitle'
 import Seo from '../components/Seo'
 import {
   guidesPath,
@@ -28,29 +30,34 @@ export function Component() {
         path="/404"
         noindex
       />
-      <Container className="pt-10 pb-section">
-        <LessonTag>{notFound.lesson}</LessonTag>
-        <h1 className="text-h1 font-bold md:text-h1-lg">{notFound.title}</h1>
-        <p className="mt-4 max-w-2xl text-lead">{notFound.text}</p>
-        <Button href="/" className="mt-6">
-          {notFound.homeLink}
-        </Button>
+      <Container className="pt-6 pb-section">
+        <div className="flex flex-col items-start gap-6 rounded-hero border border-hero-sky bg-hero-sky/45 px-5 py-8 sm:flex-row sm:items-center sm:px-10 sm:py-12">
+          <Img src={art['kien-suy-nghi']} alt="" sizes="120px" className="h-36 w-auto" priority />
+          <div>
+            <Eyebrow className="bg-white">{notFound.lesson}</Eyebrow>
+            <h1 className="text-h1 lg:text-h1-lg">{notFound.title}</h1>
+            <p className="mt-4 max-w-2xl text-lead text-ink-2">{notFound.text}</p>
+            <Button href="/" className="mt-6">
+              {notFound.homeLink}
+            </Button>
+          </div>
+        </div>
 
-        <h2 className="mt-12 text-h2 font-bold">{notFound.listTitle}</h2>
+        <h2 className="mt-12 text-h2">{notFound.listTitle}</h2>
         <ul className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="group flex h-full items-center gap-3 rounded-caption border border-print-blue/40 bg-caption p-4 shadow-card hover:border-ink-500"
+                className="group flex h-full items-center gap-3 rounded-card border border-line bg-white p-4 shadow-card hover:border-brand-bright"
               >
                 <span className="flex-1">
-                  <span className="block font-heading font-bold text-ink group-hover:underline">
+                  <span className="block font-bold text-ink group-hover:underline">
                     {l.label}
                   </span>
-                  <span className="mt-0.5 line-clamp-2 block text-sm text-text">{l.desc}</span>
+                  <span className="mt-0.5 line-clamp-2 block text-sm text-ink-2">{l.desc}</span>
                 </span>
-                <Icon name="arrowForward" className="size-5 shrink-0 text-ink-500" />
+                <Icon name="arrowForward" className="size-5 shrink-0 text-brand-ink" />
               </a>
             </li>
           ))}

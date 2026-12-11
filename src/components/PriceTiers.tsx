@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import PaperCard from './PaperCard'
 import { priceUnit, pricingTiers } from '../content/vi'
 
 type Props = {
@@ -10,21 +9,26 @@ type Props = {
   className?: string
 }
 
-// 4 mức giá theo số học sinh, dùng ở trang chủ (rút gọn) và /bang-gia (đầy đủ)
+// 4 mức giá theo số học sinh, dùng ở trang chủ (rút gọn) và /bang-gia (đầy đủ).
+// Giá là chữ lớn nhất của thẻ; mức đầu (trung tâm nhỏ, đông khách nhất) viền brand.
 export default function PriceTiers({ heading: H = 'h3', extra, className = '' }: Props) {
   return (
-    <ul className={`grid grid-cols-2 gap-3 lg:grid-cols-4 ${className}`}>
+    <ul className={`grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4 ${className}`}>
       {pricingTiers.map((t, i) => (
-        <PaperCard as="li" key={t.name} className="flex flex-col p-4 text-center shadow-card">
-          <H className="font-heading text-h3 font-bold text-ink">{t.name}</H>
+        <li
+          key={t.name}
+          className={`flex flex-col rounded-card border bg-white p-4 shadow-card sm:p-5 ${i === 0 ? 'border-brand-bright' : 'border-line'}`}
+        >
+          <H className="text-sm font-semibold text-ink-2">{t.name}</H>
           {/* Chưa có giá thật (price: null) thì ẩn hẳn dòng giá */}
           {t.price !== null && (
-            <p className="mt-1 text-sm text-text-muted">
-              {t.price.toLocaleString('vi-VN')} {priceUnit}
+            <p className="mt-2 text-ink">
+              <span className="text-2xl font-bold tracking-tight lg:text-[1.75rem]">{t.price.toLocaleString('vi-VN')}</span>
+              <span className="block text-xs text-ink-2">{priceUnit}</span>
             </p>
           )}
           {extra?.(i)}
-        </PaperCard>
+        </li>
       ))}
     </ul>
   )

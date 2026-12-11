@@ -111,7 +111,7 @@ const article: ArticleContent = {
   ],
   outro: {
     title: 'Tiny Ant giúp gì cho việc thu học phí',
-    text: 'Tiny Ant là phần mềm quản lý trung tâm học thêm. Phần học phí có học phí theo tháng (một mức chung, sửa riêng từng lớp), biên lai thu tiền, tự động nhắc học phí, đối soát sao kê chuyển khoản với học phí, và tab Học phí để phụ huynh tự xem tình trạng đóng tiền của con.',
+    text: 'Tiny Ant là phần mềm quản lý trung tâm học thêm. Phần học phí có học phí theo tháng, theo buổi hoặc theo gói buổi (một mức chung, sửa riêng từng lớp), khoản thu lẻ, biên lai thu tiền, tự động nhắc học phí, đối soát sao kê chuyển khoản với học phí, và tab Học phí để phụ huynh tự xem tình trạng đóng tiền của con.',
     links: ['/quan-ly-hoc-phi', '/bao-cao-phu-huynh'],
   },
 }

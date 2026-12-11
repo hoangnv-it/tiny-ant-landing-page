@@ -8,7 +8,7 @@ import { contact, demoAnchor, footer, nav } from '../content/vi'
 
 const headingClass = 'font-heading text-sm font-bold tracking-wide text-ink uppercase'
 const linkClass =
-  'inline-flex min-h-11 items-center text-text-muted transition-colors hover:text-ink hover:underline'
+  'inline-flex min-h-11 items-center text-ink-2 transition-colors hover:text-ink hover:underline'
 
 // Footer kiểu trang cuối sách cũ: kẻ đôi phía trên; giới thiệu | 4 cột link (link tới mọi trang) | liên hệ;
 // dải bản quyền dưới cùng. Mobile: giới thiệu, link 2 cột, liên hệ.
@@ -33,11 +33,11 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="mt-section border-t-4 border-double border-border bg-paper-dark/60 lg:mt-section-lg">
+    <footer className="mt-section border-t border-line bg-page lg:mt-section-lg">
       <Container className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.1fr_2.8fr_1.1fr] lg:gap-10 lg:py-14">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-sm text-text-muted">{footer.about}</p>
+          <p className="mt-4 max-w-xs text-sm text-ink-2">{footer.about}</p>
           <div className="mt-6 flex flex-col items-start gap-3">
             <Button href={here(demoAnchor)} size="sm" data-position="footer">
               {nav.demoCta}
@@ -72,7 +72,7 @@ export default function Footer() {
             {contacts.map((c) => (
               <li key={c.icon}>
                 <a href={c.href} className="group inline-flex min-h-11 items-center gap-3">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink-500 text-white transition-colors group-hover:bg-ink-700">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-white transition-colors group-hover:bg-brand-hover">
                     <Icon name={c.icon} className="size-4" />
                   </span>
                   <span>
@@ -83,15 +83,15 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 flex gap-2 text-sm text-text-muted">
+          <p className="mt-3 flex gap-2 text-sm text-ink-2">
             <Icon name="schedule" className="mt-0.5 size-4 shrink-0" />
             {contact.responseTime}
           </p>
         </div>
       </Container>
 
-      <div className="border-t border-border">
-        <Container className="flex flex-col-reverse gap-1 py-3 text-sm text-text-muted sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-line">
+        <Container className="flex flex-col-reverse gap-1 py-3 text-sm text-ink-2 sm:flex-row sm:items-center sm:justify-between">
           <p className="py-2 sm:py-0">{footer.copyright}</p>
           <a href="#" className={`${linkClass} gap-1.5`}>
             <Icon name="arrowUpward" className="size-4" />

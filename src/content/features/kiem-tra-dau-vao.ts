@@ -12,7 +12,11 @@ const page: FeatureContent = {
     lesson: 'Tuyển sinh',
     title: 'Bài kiểm tra đầu vào và thi thử xếp lớp online',
     lead: 'Phụ huynh nhắn hỏi: “Con nhà chị nên học lớp nào?”. Trước đây trung tâm phải hẹn con đến làm bài trên giấy, chấm tay rồi gọi lại báo kết quả. Với Tiny Ant, trung tâm gửi một link thi thử. Con làm bài ở nhà, hệ thống tự chấm và xếp trình độ, trung tâm hẹn học thử ngay sau đó.',
-    media: { kind: 'illustration', name: 'problem-student' },
+    media: {
+      kind: 'shot',
+      name: 'students',
+      alt: 'Danh sách học viên học thử trong Tiny Ant: điểm thi thử, trình độ, buổi học thử đã hẹn và nút Ghi danh',
+    },
   },
   pains: {
     title: 'Tuyển sinh bằng đề giấy và tin nhắn',
@@ -37,7 +41,6 @@ const page: FeatureContent = {
         'Tải lại trang vẫn làm tiếp được.',
         'Mỗi link nộp một lần, hết hạn sau 14 ngày.',
       ],
-      media: { kind: 'todo', label: '[[TODO: ảnh chụp màn hình bài thi thử trên điện thoại]]' },
     },
     {
       id: 'tu-cham-xep-trinh-do',
@@ -66,7 +69,6 @@ const page: FeatureContent = {
         'Sau khi thi thử, trung tâm hẹn học thử miễn phí vào một buổi học thật của lớp phù hợp. Học sinh được học cùng các bạn, không phải buổi học “trình diễn”.',
         'Trong buổi học thử, giáo viên điểm danh, chấm sao từ 1 đến 5 và nhận xét ngay trong buổi. Phụ huynh xem lịch học thử và nhận xét của giáo viên qua đúng link thi thử lúc trước.',
       ],
-      media: { kind: 'illustration', name: 'tab-student' },
     },
     {
       id: 'pheu-tuyen-sinh',
@@ -75,6 +77,20 @@ const page: FeatureContent = {
         'Mỗi phụ huynh quan tâm được theo dõi qua bốn bước: Quan tâm → Đã thi thử → Đã học thử → Ghi danh. Nhìn vào là biết ai cần gọi lại, ai sắp ghi danh, không còn sót phụ huynh nào vì quên.',
         'Lịch học thử sắp tới cũng hiện trên màn hình tổng quan của chủ trung tâm.',
       ],
+      media: {
+        kind: 'shot',
+        name: 'overview',
+        alt: 'Màn hình Tổng quan trung tâm trong Tiny Ant: phễu tuyển sinh và lịch học thử sắp tới',
+      },
+    },
+    {
+      id: 'cham-soc-hoc-vien',
+      title: 'Chăm sóc học viên tiềm năng, không sót ai',
+      text: [
+        'Phụ huynh hỏi thăm nhưng chưa sẵn sàng? Ghi lại, đặt ngày gọi lại, thêm ghi chú. Đến ngày, Tiny Ant nhắc trên màn hình tổng quan.',
+        'Học viên bảo lưu thì đặt ngày dự kiến học lại để trung tâm hỏi thăm đúng lúc. Chọn nhiều học viên cùng lúc để ghi danh, bảo lưu hay chuyển trạng thái.',
+      ],
+      points: ['Hẹn ngày gọi lại, ghi chú.', 'Ngày dự kiến học lại khi bảo lưu.', 'Thao tác hàng loạt.'],
     },
   ],
   howTo: {

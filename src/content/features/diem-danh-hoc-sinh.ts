@@ -12,7 +12,11 @@ const page: FeatureContent = {
     lesson: 'Điểm danh',
     title: 'App điểm danh học sinh cho lớp học thêm',
     lead: 'Đầu buổi học, thầy cô gọi tên từng em, đánh dấu vào sổ. Em nào vắng thì nhắn phụ huynh. Cuối tháng lại ngồi cộng xem mỗi em đi được bao nhiêu buổi. Với Tiny Ant, điểm danh chỉ cần vài lần chạm trên điện thoại, phụ huynh nhận báo vắng ngay lập tức.',
-    media: { kind: 'illustration', name: 'tab-school' },
+    media: {
+      kind: 'shot',
+      name: 'today',
+      alt: 'Trang Hôm nay của giáo viên trong Tiny Ant: buổi dạy hôm nay và nút Điểm danh',
+    },
   },
   pains: {
     title: 'Điểm danh bằng sổ: quen nhưng mệt',
@@ -26,13 +30,14 @@ const page: FeatureContent = {
   sections: [
     {
       id: 'lop-va-buoi-hoc',
-      title: 'Lớp, thời khoá biểu và buổi học rõ ràng',
+      title: 'Lịch cố định từng thứ, buổi học rõ ràng',
       text: [
-        'Mỗi lớp có thời khoá biểu và danh sách buổi học. Mở điện thoại là biết hôm nay có buổi nào, lớp nào.',
+        'Mỗi lớp có lịch cố định theo từng thứ trong tuần, ví dụ thứ Hai 17:30, thứ Năm 19:15. Tiny Ant tự tạo các buổi học theo lịch. Đổi giờ thì các buổi sau đổi theo, không phải sửa từng buổi.',
+        'Mở điện thoại là biết hôm nay có buổi nào, lớp nào, phòng nào.',
         'Một lớp có thể có nhiều giáo viên. Mỗi giáo viên, kể cả giáo viên part-time, có tài khoản riêng, không phải dùng chung mật khẩu.',
       ],
       points: [
-        'Thời khoá biểu và buổi học cho từng lớp.',
+        'Lịch cố định từng thứ, đổi giờ thì các buổi sau đổi theo.',
         'Lớp có nhiều giáo viên, mỗi người tài khoản riêng.',
       ],
     },
@@ -44,7 +49,6 @@ const page: FeatureContent = {
         'Cuối buổi, giáo viên nhận xét nhanh cho cả lớp. Phụ huynh xem được nhận xét, thầy cô không phải nhắn riêng từng nhà.',
       ],
       points: ['Điểm danh vài lần chạm.', 'Nhận xét nhanh cả lớp sau buổi học.'],
-      media: { kind: 'todo', label: '[[TODO: ảnh chụp màn hình điểm danh buổi học]]' },
     },
     {
       id: 'bao-vang',
@@ -54,12 +58,17 @@ const page: FeatureContent = {
         'Ngược lại, khi con ốm hay có việc bận, phụ huynh chủ động báo con vắng ngay trong Tiny Ant thay vì nhắn Zalo cho thầy cô. Thông tin nằm đúng chỗ, không trôi mất giữa các tin nhắn khác.',
       ],
       points: ['Phụ huynh nhận báo vắng tức thì.', 'Phụ huynh chủ động báo con vắng.'],
-      media: { kind: 'illustration', name: 'problem-parent' },
+      media: {
+        kind: 'shot',
+        name: 'parent',
+        alt: 'Màn hình tổng quan của phụ huynh trong Tiny Ant: việc cần chú ý, lịch học hôm nay, buổi vắng',
+      },
     },
     {
       id: 'hoc-bu',
-      title: 'Buổi học bù cho em nghỉ',
+      title: 'Huỷ buổi tự báo phụ huynh, có buổi học bù',
       text: [
+        'Khi trung tâm huỷ một buổi, phụ huynh của cả lớp nhận thông báo ngay, không phải nhắn từng nhà.',
         'Em nào nghỉ, trung tâm tạo buổi học bù cho em đó. Buổi học bù được theo dõi ngay trong Tiny Ant, không phải ghi nhớ hay ghi chú riêng.',
       ],
     },
@@ -67,7 +76,7 @@ const page: FeatureContent = {
       id: 'tai-khoan-qr',
       title: 'Tạo tài khoản hàng loạt, phiếu đăng nhập bằng mã QR',
       text: [
-        'Trung tâm nhập danh sách học viên, Tiny Ant tạo tài khoản hàng loạt cho cả lớp. Sau đó in phiếu đăng nhập có mã QR phát cho từng em.',
+        'Trung tâm nhập danh sách học viên từ file Excel theo file mẫu, Tiny Ant tạo tài khoản hàng loạt cho cả lớp. Sau đó in phiếu đăng nhập có mã QR phát cho từng em.',
         'Học sinh nhỏ tuổi đăng nhập bằng mã QR trên phiếu, đỡ lúng túng ở buổi học đầu tiên.',
       ],
     },

@@ -10,6 +10,8 @@ const ROUTES = [
   ['home', '/'],
   ['hoc-phi', '/quan-ly-hoc-phi'],
   ['bang-gia', '/bang-gia'],
+  ['lich-day', '/xep-lich-day'],
+  ['404', '/khong-co-trang-nay'],
   ['huong-dan', '/huong-dan/quan-ly-hoc-phi-lop-hoc-them'],
 ]
 const WIDTHS = [375, 768, 1280, 1440]

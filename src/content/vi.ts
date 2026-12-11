@@ -30,12 +30,22 @@ export const featurePages = [
   {
     href: '/quan-ly-hoc-phi',
     label: 'Quản lý học phí',
-    desc: 'Học phí theo tháng, biên lai, tự động nhắc, đối soát chuyển khoản.',
+    desc: 'Theo tháng, theo buổi hoặc gói buổi; biên lai, nhắc, đối soát.',
+  },
+  {
+    href: '/xep-lich-day',
+    label: 'Xếp lịch dạy',
+    desc: 'Lịch cả trung tâm theo ngày, tuần; phòng học; báo trùng lịch.',
+  },
+  {
+    href: '/tinh-luong-giao-vien',
+    label: 'Tính lương giáo viên',
+    desc: 'Lương theo buổi dạy cho giáo viên, trợ giảng; xuất Excel.',
   },
   {
     href: '/kiem-tra-dau-vao',
-    label: 'Kiểm tra đầu vào',
-    desc: 'Link thi thử xếp lớp tự chấm, hẹn học thử, phễu tuyển sinh.',
+    label: 'Tuyển sinh & kiểm tra đầu vào',
+    desc: 'Link thi thử tự chấm, hẹn học thử, chăm sóc học viên tiềm năng.',
   },
   {
     href: '/diem-danh-hoc-sinh',
@@ -45,24 +55,29 @@ export const featurePages = [
   {
     href: '/giao-bai-tap-online',
     label: 'Giao bài tập online',
-    desc: 'Bài tập có hạn nộp, bài kiểm tra tự chấm, thư viện bài.',
+    desc: 'Bài có hạn nộp, tự chấm, bài nộp bằng ảnh, bảng điểm lớp.',
+  },
+  {
+    href: '/kho-bai-tap-co-san',
+    label: 'Kho bài có sẵn',
+    desc: 'Tiếng Anh, Khoa học tự nhiên lớp 6 và 8, soạn sẵn, tự chấm.',
   },
   {
     href: '/bao-cao-phu-huynh',
     label: 'Báo cáo phụ huynh',
-    desc: 'Báo vắng, tóm tắt buổi tối, báo cáo học tập hằng tuần.',
+    desc: 'Báo vắng, tóm tắt buổi tối, báo cáo tuần, nhận xét tháng.',
   },
 ] as const
 export const audiencePages = [
   {
     href: '/hoc-sinh',
     label: 'Dành cho học sinh',
-    desc: 'Màn hình Hôm nay, nhiệm vụ 5 phút, game từ vựng, huy hiệu.',
+    desc: 'Hành trình Kiến Nhỏ, Nông trại, bạn bè, luyện bài kiểu chạm.',
   },
   {
     href: '/nha-truong',
     label: 'Dành cho nhà trường',
-    desc: 'Giao bài, chấm bài tự động cho giáo viên trường.',
+    desc: 'Giao bài, chấm bài tự động, bảng điểm cho giáo viên trường.',
   },
 ] as const
 export const pageLinks: readonly { href: string; label: string; desc: string }[] = [
@@ -86,7 +101,7 @@ export const subpage = {
 
 export const nav = {
   label: 'Điều hướng chính',
-  // Menu thả xuống: 5 trang tính năng (featurePages)
+  // Menu thả xuống: các trang tính năng (featurePages)
   featuresLabel: 'Tính năng',
   links: [
     { href: '/bang-gia', label: 'Bảng giá' },
@@ -126,6 +141,9 @@ export const footer = {
         { href: '/huong-dan/quan-ly-hoc-phi-lop-hoc-them', label: 'Quản lý học phí' },
         { href: '/huong-dan/bai-kiem-tra-dau-vao-trung-tam', label: 'Bài kiểm tra đầu vào' },
         { href: '/huong-dan/bao-cao-phu-huynh-hang-tuan', label: 'Báo cáo phụ huynh' },
+        { href: '/huong-dan/hoc-phi-theo-thang-theo-buoi-hay-theo-goi', label: 'Học phí theo buổi, theo gói' },
+        { href: '/huong-dan/cach-tinh-luong-giao-vien-day-them', label: 'Tính lương giáo viên' },
+        { href: '/huong-dan/xep-lich-day-trung-tam-khong-trung', label: 'Xếp lịch dạy không trùng' },
       ],
     },
     {
@@ -154,106 +172,93 @@ export const home = {
     // ~60 / 140–155 ký tự
     title: 'Phần mềm quản lý trung tâm, lớp học thêm vừa và nhỏ | Tiny Ant',
     description:
-      'Tiny Ant là phần mềm quản lý trung tâm và lớp học thêm: thi thử xếp lớp, điểm danh, giao bài, thu và nhắc học phí, báo phụ huynh ngay trên điện thoại.',
+      'Tiny Ant là phần mềm quản lý trung tâm và lớp học thêm: tuyển sinh, xếp lịch dạy, điểm danh, giao bài, học phí, lương giáo viên, báo phụ huynh.',
   },
   hero: {
-    // 3 dòng trên máy tính; dòng cuối màu đỏ
+    eyebrow: 'Phần mềm quản lý trung tâm học thêm',
+    // Dòng cuối tô màu brand
     titleLines: ['Quản lý trung tâm học thêm', 'trên điện thoại: tuyển sinh,'],
     titleAccent: 'điểm danh, học phí, báo phụ huynh.',
-    lead: 'Tiny Ant là phần mềm quản lý dành cho trung tâm học thêm vừa và nhỏ. Thi thử xếp lớp, điểm danh, giao bài, thu và nhắc học phí, báo cáo cho phụ huynh: tất cả ở một chỗ.',
+    lead: 'Tiny Ant dành cho trung tâm học thêm vừa và nhỏ. Tuyển sinh, xếp lịch dạy, điểm danh, giao bài, thu học phí, tính lương giáo viên và báo cáo cho phụ huynh ở cùng một chỗ, kèm kho bài Tiếng Anh, KHTN soạn sẵn.',
     primaryCta: 'Đăng ký dùng thử miễn phí',
     secondaryCta: 'Xem cách hoạt động',
     videoClose: 'Đóng video',
+    points: ['Dùng thử miễn phí 1 tháng', 'Không cần tải app', 'Điện thoại và máy tính'],
     note: 'Chạy trên trình duyệt. Thêm vào màn hình chính là dùng như app, không cần tải từ App Store hay CH Play.',
-    attendanceAlt:
-      'Màn hình Hôm nay của học sinh trong app Tiny Ant: nhiệm vụ hôm nay và bài cần làm trước',
-    parentAlt: 'Màn hình tổng quan dành cho phụ huynh trong app Tiny Ant',
+    overviewAlt:
+      'Màn hình Tổng quan trung tâm trong Tiny Ant: số học viên, học phí đã thu, việc cần xử lý hôm nay và phễu tuyển sinh',
+    phoneAlt:
+      'Màn hình Hôm nay của học sinh trong Tiny Ant: lời chào, chuỗi ngày học và bài cần làm trước',
   },
 
   problems: {
-    lesson: 'Vấn đề gặp phải',
-    title: 'Có quen không?',
+    eyebrow: 'Có quen không?',
+    title: 'Những việc làm trung tâm mệt nhất',
     items: [
-      'Điểm danh bằng sổ giấy, cuối tháng ngồi cộng tay từng lớp.',
-      'Danh sách học sinh, điểm và học phí nằm rải rác trong nhiều file Excel.',
-      'Con vắng, có bài mới, sắp đến hạn nộp: lại nhắn Zalo từng phụ huynh.',
-      'Đến kỳ học phí phải nhắc từng nhà. Ngại nhắc, mà không nhắc thì không được.',
-      'Phụ huynh chuyển khoản, thầy cô dò sao kê từng dòng xem ai đã đóng.',
+      { icon: 'editNote', text: 'Điểm danh bằng sổ giấy, cuối tháng ngồi cộng tay từng lớp.' },
+      { icon: 'calendar', text: 'Xếp lịch dạy bằng bảng tính, trùng phòng, trùng giáo viên mới biết.' },
+      { icon: 'payments', text: 'Cuối tháng đếm buổi dạy để tính lương cho từng giáo viên.' },
+      { icon: 'chat', text: 'Con vắng, có bài mới, sắp đến hạn nộp: lại nhắn Zalo từng phụ huynh.' },
+      { icon: 'receipt', text: 'Đến kỳ học phí phải nhắc từng nhà, rồi dò sao kê xem ai đã đóng.' },
+      { icon: 'menuBook', text: 'Muốn giao thêm bài luyện tập mà không có thời gian soạn.' },
     ],
-    conclusion: 'Tiny Ant gom tất cả vào một nơi. Xem vòng đời một học viên bên dưới.',
+    conclusion: 'Tiny Ant gom tất cả vào một chỗ. Xem vòng đời một học viên bên dưới.',
   },
 
   beforeAfter: {
-    lesson: 'Trước và sau',
+    eyebrow: 'Trước và sau',
     title: 'Trước và sau khi dùng Tiny Ant',
     caption: 'So sánh công việc của trung tâm trước và sau khi dùng Tiny Ant',
     head: ['Việc', 'Trước đây', 'Với Tiny Ant'],
     rows: [
-      [
-        'Điểm danh',
-        'Sổ giấy, cuối tháng cộng tay',
-        'Điểm danh nhanh trên điện thoại ngay trong buổi học',
-      ],
-      [
-        'Báo vắng',
-        'Gọi hoặc nhắn từng phụ huynh',
-        'Phụ huynh nhận báo vắng tức thì, và tự báo khi con nghỉ',
-      ],
-      [
-        'Giao và thu bài',
-        'Gửi ảnh qua Zalo, dò xem em nào chưa nộp',
-        'Giao bài có hạn nộp, biết ngay ai chưa nộp, bài kiểm tra tự chấm',
-      ],
-      [
-        'Thu và nhắc học phí',
-        'Nhắn nhắc từng nhà, ghi tay vào sổ',
-        'Có biên lai thu tiền, tự động nhắc học phí',
-      ],
-      [
-        'Đối soát chuyển khoản',
-        'Dò sao kê ngân hàng từng dòng',
-        'Đối soát sao kê chuyển khoản với học phí',
-      ],
-      [
-        'Báo cáo phụ huynh',
-        'Đến buổi họp phụ huynh mới biết con học thế nào',
-        'Tóm tắt mỗi tối và báo cáo học tập hằng tuần',
-      ],
+      ['Điểm danh', 'Sổ giấy, cuối tháng cộng tay', 'Điểm danh nhanh trên điện thoại ngay trong buổi học'],
+      ['Báo vắng', 'Gọi hoặc nhắn từng phụ huynh', 'Phụ huynh nhận báo vắng tức thì, và tự báo khi con nghỉ'],
+      ['Lịch dạy', 'Bảng tính, trùng phòng mới biết', 'Lịch cả trung tâm theo ngày, tuần; báo ngay khi trùng phòng, trùng giáo viên'],
+      ['Giao và thu bài', 'Gửi ảnh qua Zalo, dò xem em nào chưa nộp', 'Giao bài có hạn nộp, biết ngay ai chưa nộp, bài kiểm tra tự chấm'],
+      ['Thu và nhắc học phí', 'Nhắn nhắc từng nhà, ghi tay vào sổ', 'Học phí theo tháng, theo buổi hoặc gói buổi; biên lai, tự động nhắc'],
+      ['Đối soát chuyển khoản', 'Dò sao kê ngân hàng từng dòng', 'Đối soát sao kê chuyển khoản với học phí'],
+      ['Lương giáo viên', 'Đếm buổi trong sổ, cộng tay', 'Tự tính theo buổi đã dạy, xuất Excel; giáo viên tự xem lịch sử giảng dạy'],
+      ['Báo cáo phụ huynh', 'Đến buổi họp phụ huynh mới biết con học thế nào', 'Tóm tắt mỗi tối, báo cáo hằng tuần và nhận xét tháng'],
     ],
   },
 
   lifecycle: {
-    lesson: 'Vòng đời một học viên',
+    eyebrow: 'Vòng đời một học viên',
     title: 'Vòng đời một học viên tại trung tâm',
     lead: 'Từ lúc phụ huynh hỏi thăm tới khi con học đều mỗi tuần, Tiny Ant đi cùng trung tâm ở từng bước.',
-    highlight: 'Điểm khác biệt',
     blocks: [
       {
         id: 'tuyen-sinh',
         step: 'Bước 1 · Tuyển sinh',
         title: 'Tuyển sinh: thi thử xếp lớp, học thử, ghi danh',
-        featured: true,
         points: [
           'Gửi phụ huynh link thi thử xếp lớp. Con làm bài online, không cần tài khoản, hết giờ tự nộp.',
-          'Hệ thống tự chấm thang điểm 10, có điểm từng phần, xếp trình độ theo khung điểm trung tâm tự đặt.',
-          'Hẹn học thử miễn phí vào một buổi học thật. Giáo viên chấm sao và nhận xét ngay trong buổi.',
-          'Theo dõi phễu tuyển sinh: Quan tâm → Đã thi thử → Đã học thử → Ghi danh.',
+          'Tự chấm thang điểm 10, xếp trình độ theo khung điểm trung tâm tự đặt.',
+          'Hẹn học thử vào một buổi học thật, giáo viên nhận xét ngay trong buổi.',
+          'Chăm sóc học viên tiềm năng: hẹn ngày gọi lại, ghi chú, theo dõi Quan tâm → Học thử → Ghi danh.',
         ],
-        media: { kind: 'illustration', name: 'problem-student' },
-        links: [{ href: '/kiem-tra-dau-vao', label: 'Xem chi tiết: kiểm tra đầu vào' }],
+        media: {
+          kind: 'shot',
+          name: 'students',
+          alt: 'Danh sách học viên học thử trong Tiny Ant: điểm thi thử, trình độ, buổi học thử đã hẹn và nút Ghi danh',
+        },
+        links: [{ href: '/kiem-tra-dau-vao', label: 'Xem chi tiết: tuyển sinh và kiểm tra đầu vào' }],
       },
       {
         id: 'van-hanh-lop',
         step: 'Bước 2 · Vận hành lớp',
         title: 'Vận hành lớp: điểm danh, giao bài, chấm bài',
-        featured: false,
         points: [
-          'Lớp có thời khoá biểu, buổi học và nhiều giáo viên. Điểm danh nhanh, có buổi học bù.',
-          'Giao bài tập có hạn nộp, xem ai chưa nộp, giáo viên nhắc học sinh làm bài.',
-          'Bài kiểm tra có giờ, tự chấm trắc nghiệm, đúng/sai và tự luận ngắn.',
-          'Nhận xét nhanh cả lớp sau buổi học, ghi âm cả buổi cho học sinh nghe lại.',
+          'Lịch cố định từng thứ trong tuần. Đổi giờ thì các buổi sau đổi theo.',
+          'Điểm danh nhanh trên điện thoại. Huỷ buổi thì phụ huynh nhận báo ngay, có buổi học bù.',
+          'Giao bài có hạn nộp, biết em nào chưa nộp. Bài kiểm tra tự chấm, bài nộp bằng ảnh thì giáo viên chấm tay.',
+          'Bảng điểm của lớp. Hết khoá thì đóng lớp hoặc nhân bản sang khoá mới.',
         ],
-        media: { kind: 'illustration', name: 'problem-teacher' },
+        media: {
+          kind: 'shot',
+          name: 'today',
+          alt: 'Trang Hôm nay của giáo viên trong Tiny Ant: buổi dạy hôm nay, nút Điểm danh, bài đến hạn còn em chưa nộp',
+        },
         links: [
           { href: '/diem-danh-hoc-sinh', label: 'Xem chi tiết: điểm danh' },
           { href: '/giao-bai-tap-online', label: 'Xem chi tiết: giao bài tập' },
@@ -263,98 +268,182 @@ export const home = {
         id: 'hoc-phi',
         step: 'Bước 3 · Học phí',
         title: 'Học phí: thu, nhắc, đối soát chuyển khoản',
-        featured: true,
         points: [
-          'Học phí theo tháng: một mức chung cho cả trung tâm, sửa riêng được cho từng lớp.',
+          'Học phí theo tháng, theo buổi hoặc theo gói buổi, thêm khoản thu lẻ như tiền sách.',
+          'Huỷ buổi thì chọn dạy bù hoặc trừ tiền. Trung tâm muốn thì trừ cả tiền buổi vắng có phép.',
           'Có biên lai thu tiền và tự động nhắc học phí, thầy cô không phải nhắn từng nhà.',
-          'Đối soát sao kê chuyển khoản ngân hàng với học phí, biết ngay ai đã đóng.',
-          'Phụ huynh xem tình trạng đóng tiền của con trong tab Học phí.',
+          'Đối soát sao kê chuyển khoản với học phí, biết ngay ai đã đóng.',
         ],
-        media: { kind: 'illustration', name: 'problem-center' },
+        media: {
+          kind: 'shot',
+          name: 'fees',
+          alt: 'Màn hình Học phí trong Tiny Ant: danh sách phiếu thu theo tháng, theo buổi, theo gói và trạng thái đã đóng',
+        },
         links: [{ href: '/quan-ly-hoc-phi', label: 'Xem chi tiết: quản lý học phí' }],
       },
       {
-        id: 'phu-huynh',
-        step: 'Bước 4 · Phụ huynh',
-        title: 'Phụ huynh: biết con học thế nào mà không cần hỏi',
-        featured: false,
+        id: 'giao-vien',
+        step: 'Bước 4 · Giáo viên',
+        title: 'Giáo viên: lịch dạy không trùng, lương tự tính',
         points: [
-          'Báo vắng tức thì, bản tóm tắt buổi tối và báo cáo học tập hằng tuần.',
-          'Xem bài tập, hạn nộp, điểm và lịch học của con.',
-          'Nhắc con làm bài, gửi lời khen hiện thành banner trên màn hình của con.',
+          'Lịch dạy cả trung tâm theo ngày và tuần, mỗi giáo viên một màu, có phòng học.',
+          'Báo ngay khi trùng phòng hoặc trùng giáo viên.',
+          'Bảng phân công giáo viên – lớp. Một lớp có thể có nhiều giáo viên và trợ giảng.',
+          'Lương tính theo số buổi đã dạy, cộng trừ, chốt kỳ, xuất Excel. Giáo viên tự xem lịch sử giảng dạy.',
+        ],
+        media: {
+          kind: 'shot',
+          name: 'timetable',
+          alt: 'Lịch dạy theo tuần của cả trung tâm trong Tiny Ant, mỗi giáo viên một màu, có phòng học',
+        },
+        links: [
+          { href: '/xep-lich-day', label: 'Xem chi tiết: xếp lịch dạy' },
+          { href: '/tinh-luong-giao-vien', label: 'Xem chi tiết: tính lương giáo viên' },
+        ],
+      },
+      {
+        id: 'phu-huynh',
+        step: 'Bước 5 · Phụ huynh',
+        title: 'Phụ huynh: biết con học thế nào mà không cần hỏi',
+        points: [
+          'Báo vắng tức thì, tóm tắt buổi tối, báo cáo học tập hằng tuần và nhận xét tháng.',
+          'Xem bài tập, điểm, lịch học theo giờ và học phí của con.',
+          'Hộp thông báo gom mọi tin của trung tâm, không trôi như tin nhắn.',
           'Phụ huynh và con dùng chung một điện thoại, chuyển tài khoản bằng mã PIN.',
         ],
         media: {
-          kind: 'screen',
-          name: 'app-parent-report',
-          alt: 'Màn hình báo cáo tuần dành cho phụ huynh: ngày học, bài đã nộp, nộp trễ, điểm theo môn',
+          kind: 'shot',
+          name: 'parent',
+          alt: 'Màn hình tổng quan của phụ huynh trong Tiny Ant: việc cần chú ý, lịch học hôm nay, kết quả tuần này',
         },
         links: [{ href: '/bao-cao-phu-huynh', label: 'Xem chi tiết: báo cáo phụ huynh' }],
       },
       {
         id: 'hoc-sinh',
-        step: 'Bước 5 · Học sinh',
+        step: 'Bước 6 · Học sinh',
         title: 'Học sinh: có động lực học mỗi ngày',
-        featured: false,
         points: [
-          'Màn hình “Hôm nay” cho biết hôm nay cần làm gì, kèm nhiệm vụ 5 phút mỗi ngày.',
-          'Chuỗi ngày học, huy hiệu, bảng xếp hạng cùng lớp và khen thưởng khi làm tốt.',
-          'Luyện lại câu sai theo từng môn, ôn từ vựng 5 phút.',
-          'Game từ vựng và thẻ phản xạ có phát âm.',
+          'Màn hình “Hôm nay” cho biết hôm nay cần làm gì.',
+          'Mỗi màn một câu, chạm để trả lời, chấm ngay. Bài dài tự chia thành phần khoảng 4 phút.',
+          'Hành trình Kiến Nhỏ, Nông trại kiến thức, rương báu và thử thách mỗi ngày.',
+          'Hẹn học cùng bạn, song đấu và thi đua lớp đấu lớp.',
         ],
         media: {
-          kind: 'screen',
-          name: 'app-attendance',
-          alt: 'Màn hình Hôm nay của học sinh trong app Tiny Ant: nhiệm vụ hôm nay và bài cần làm trước',
+          kind: 'shot',
+          name: 'home',
+          alt: 'Màn hình Hôm nay của học sinh trong Tiny Ant: việc cần làm, chuỗi ngày học, mục tiêu tuần',
         },
         links: [{ href: '/hoc-sinh', label: 'Xem chi tiết: dành cho học sinh' }],
       },
       {
         id: 'chu-trung-tam',
-        step: 'Bước 6 · Chủ trung tâm',
+        step: 'Bước 7 · Chủ trung tâm',
         title: 'Chủ trung tâm: nhìn toàn cảnh trên một màn hình',
-        featured: false,
         points: [
-          'Màn hình tổng quan trung tâm: học viên, lịch học thử sắp tới, học phí.',
-          'Mỗi giáo viên có tài khoản riêng, một lớp có thể có nhiều giáo viên.',
-          'Dùng trên điện thoại và máy tính. Thêm vào màn hình chính như app, có thông báo đẩy.',
+          'Tổng quan trung tâm: học viên, học phí, biểu đồ 6 tháng và việc cần xử lý hôm nay.',
+          'Mỗi giáo viên có tài khoản riêng. Chủ trung tâm tự chọn giáo vụ, có nhật ký thao tác.',
+          'Nhập danh sách học viên, giáo viên từ Excel theo file mẫu; xuất Excel khi cần.',
+          'Ẩn những mục menu trung tâm không dùng cho màn hình gọn hơn.',
         ],
-        media: { kind: 'illustration', name: 'tab-center' },
+        media: {
+          kind: 'shot',
+          name: 'overview',
+          alt: 'Màn hình Tổng quan trung tâm trong Tiny Ant: số học viên, học phí, việc cần xử lý và phễu tuyển sinh',
+        },
         links: [{ href: '/bang-gia', label: 'Xem bảng giá' }],
       },
     ],
   },
 
+  library: {
+    eyebrow: 'Kho bài có sẵn',
+    title: 'Có sẵn bài để giao, không phải soạn từ đầu',
+    lead: 'Tiny Ant soạn sẵn bài bám chương trình sách giáo khoa. Giáo viên thêm vào thư viện của mình rồi giao cho lớp, bài nào cũng tự chấm.',
+    cards: [
+      {
+        art: 'mon-tieng-anh',
+        title: 'Tiếng Anh lớp 6 và lớp 8',
+        points: [
+          'Bộ đề 3 mức: Cơ bản, Nâng cao, Chuyên sâu.',
+          'Luyện nhanh theo từng Unit, đề ôn tổng hợp theo thứ tự đề trên lớp.',
+          'Chuyên đề “12 thì trong Tiếng Anh”.',
+        ],
+      },
+      {
+        art: 'mon-khtn',
+        title: 'Khoa học tự nhiên lớp 6 và lớp 8',
+        points: [
+          'Chuyên đề theo từng bài, câu nào cũng có giải thích.',
+          'Lớp 8 học kì I có 3 đề ôn theo mức.',
+          'Đơn vị, kí hiệu đúng chuẩn sách giáo khoa.',
+        ],
+      },
+    ],
+    practiceTitle: 'Luyện như chơi',
+    practiceText:
+      'Mỗi màn một câu, chạm để trả lời, có giải thích tiếng Việt. Câu sai làm lại cuối buổi, bài dài tự chia phần khoảng 4 phút.',
+    practiceAlt:
+      'Màn làm bài Tiếng Anh trong Tiny Ant: chọn nghĩa đúng của từ “channel”, chấm ngay và có giải thích',
+    note: 'Đang bổ sung thêm môn và lớp khác. Kho bài có sẵn không tính thêm tiền.',
+    link: 'Xem kho bài có sẵn',
+  },
+
+  students: {
+    eyebrow: 'Học sinh',
+    title: 'Học như chơi, mỗi ngày một chút',
+    lead: 'Bài của trung tâm thành nhiệm vụ mỗi ngày. Học xong có quà, có bạn cùng học. Giao diện tự đổi theo tuổi: lớp 1–5, 6–9 và 10–12.',
+    cards: [
+      {
+        shot: 'journey',
+        title: 'Hành trình Kiến Nhỏ',
+        text: 'Bản đồ học Tiếng Anh có cốt truyện, đi qua từng Unit. Hiện có lớp 6 và lớp 8.',
+        alt: 'Bản đồ Hành trình Kiến Nhỏ trong Tiny Ant: các chặng học Tiếng Anh theo Unit',
+      },
+      {
+        shot: 'farm',
+        title: 'Nông trại kiến thức',
+        text: 'Học xong được hạt giống, trồng, tưới rồi thu hoạch.',
+        alt: 'Nông trại kiến thức trong Tiny Ant: ô đất trồng cây, hạt giống nhận được khi học',
+      },
+      {
+        shot: 'friends',
+        title: 'Bạn bè',
+        text: 'Hẹn học cùng, song đấu, vườn chung và lớp đấu lớp.',
+        alt: 'Trang Bạn bè trong Tiny Ant: hẹn học cùng, thử thách của lớp',
+      },
+    ],
+    extra: 'Còn có rương báu, thử thách hôm nay, chuỗi ngày học và huy hiệu.',
+    link: 'Xem Tiny Ant cho học sinh',
+  },
+
   steps: {
-    lesson: 'Dễ bắt đầu',
+    eyebrow: 'Dễ bắt đầu',
     title: 'Bắt đầu trong 3 bước',
     items: [
       {
-        image: 'step-1',
-        title: 'Đăng ký sử dụng',
+        icon: 'call',
+        title: 'Đăng ký dùng thử',
         // Đúng quy trình hiện tại: để lại SĐT, Tiny Ant gọi lại
-        text: 'Tiny Ant gọi lại trong 1 ngày làm việc',
+        text: 'Để lại số điện thoại, Tiny Ant gọi lại trong 1 ngày làm việc.',
       },
-      { image: 'step-2', title: 'Thiết lập lớp học', text: 'Thêm học sinh, giáo viên' },
-      { image: 'step-3', title: 'Bắt đầu sử dụng', text: 'Ngay trên trình duyệt' },
+      {
+        icon: 'table',
+        title: 'Thiết lập lớp học',
+        text: 'Thêm lớp, nhập học sinh và giáo viên từ Excel theo file mẫu.',
+      },
+      {
+        icon: 'rocket',
+        title: 'Bắt đầu sử dụng',
+        text: 'Thẻ “Bắt đầu với Tiny Ant” chỉ từng việc cần làm, ngay trên trình duyệt.',
+      },
     ],
   },
 
   // Chỉ hiện khi đã có cảm nhận thật (SHOW_TESTIMONIALS trong src/sections/Testimonials.tsx)
   testimonials: {
-    lesson: 'Cảm nhận',
+    eyebrow: 'Cảm nhận',
     title: 'Trung tâm nói gì về Tiny Ant',
     items: [
-      {
-        quote: '[[TODO: cảm nhận thật của trung tâm đang dùng, có sự đồng ý]]',
-        name: '[[TODO: tên người nói]]',
-        center: '[[TODO: tên trung tâm]]',
-      },
-      {
-        quote: '[[TODO: cảm nhận thật của trung tâm đang dùng, có sự đồng ý]]',
-        name: '[[TODO: tên người nói]]',
-        center: '[[TODO: tên trung tâm]]',
-      },
       {
         quote: '[[TODO: cảm nhận thật của trung tâm đang dùng, có sự đồng ý]]',
         name: '[[TODO: tên người nói]]',
@@ -364,27 +453,38 @@ export const home = {
   },
 
   pricing: {
-    lesson: 'Bảng giá',
+    eyebrow: 'Bảng giá',
     title: 'Giá theo mỗi học sinh',
-    lead: 'Trung tâm trả theo số học sinh đang học mỗi tháng, đông học sinh thì giá mỗi em thấp hơn. Tiny Ant cho dùng thử miễn phí 1 tháng trước khi đăng ký.',
+    lead: 'Trung tâm trả theo số học sinh đang học mỗi tháng, đông học sinh thì giá mỗi em thấp hơn. Mức nào cũng đủ tính năng, kể cả kho bài có sẵn. Dùng thử miễn phí 1 tháng trước khi đăng ký.',
     link: 'Xem bảng giá chi tiết',
   },
 
   schools: {
-    lesson: 'Nhà trường',
+    eyebrow: 'Nhà trường',
     title: 'Giáo viên trường cũng dùng được',
-    text: 'Giáo viên trường dùng Tiny Ant để giao bài, thu bài và chấm bài cho cả lớp, có bài kiểm tra tự chấm và thư viện bài dùng chung.',
+    text: 'Giáo viên trường dùng Tiny Ant để giao bài, thu bài và chấm bài cho cả lớp, có bài kiểm tra tự chấm, bảng điểm và bộ đề có sẵn theo chương trình.',
     link: 'Xem Tiny Ant cho nhà trường',
   },
 
   faq: {
-    lesson: 'Ôn tập & khám phá',
-    title: 'Cùng học, cùng lớn lên',
-    subtitle: 'Những câu hỏi thường gặp',
+    eyebrow: 'Hỏi đáp',
+    title: 'Câu hỏi thường gặp',
     items: [
       {
         q: 'Tiny Ant có phù hợp với trung tâm nhỏ không?',
         a: 'Có. Tiny Ant tính tiền theo số học sinh đang học: 39.000 đồng mỗi học sinh mỗi tháng nếu trung tâm có dưới 100 học sinh. Lớp nhỏ chỉ trả cho số học sinh thật, không phải trả cho phần không dùng tới.',
+      },
+      {
+        q: 'Học phí theo buổi hoặc theo gói buổi được không?',
+        a: 'Được. Mỗi lớp chọn thu theo tháng, theo buổi hoặc theo gói buổi, thêm được khoản thu lẻ. Buổi bị huỷ thì chọn dạy bù hoặc trừ tiền; trung tâm cũng có thể trừ tiền buổi vắng có phép.',
+      },
+      {
+        q: 'Tiny Ant có tính lương giáo viên không?',
+        a: 'Có. Lương giáo viên và trợ giảng tính theo số buổi đã dạy nhân đơn giá, cộng trừ được, chốt kỳ và xuất Excel. Giáo viên tự xem lịch sử giảng dạy của mình.',
+      },
+      {
+        q: 'Có bài tập sẵn hay phải tự soạn?',
+        a: 'Có sẵn. Tiny Ant soạn sẵn bài Tiếng Anh lớp 6 và lớp 8 (3 mức, theo từng Unit), chuyên đề 12 thì, và Khoa học tự nhiên lớp 6, lớp 8. Giáo viên thêm vào thư viện rồi giao cho lớp, không tính thêm tiền. Trung tâm vẫn tự soạn bài riêng được.',
       },
       {
         q: 'Phụ huynh có cần cài app không?',
@@ -404,11 +504,15 @@ export const home = {
       },
       {
         q: 'Chuyển từ Excel sang Tiny Ant có khó không?',
-        a: 'Không khó. Tiny Ant tạo tài khoản học sinh hàng loạt từ danh sách và in phiếu đăng nhập bằng mã QR cho từng em.',
+        a: 'Không khó. Thầy cô nhập danh sách học sinh, giáo viên từ file Excel theo file mẫu, rồi in phiếu đăng nhập bằng mã QR cho từng em.',
       },
       {
         q: 'Giáo viên part-time có tài khoản riêng không?',
-        a: 'Có. Mỗi giáo viên có tài khoản riêng, và một lớp có thể có nhiều giáo viên cùng dạy.',
+        a: 'Có. Mỗi giáo viên có tài khoản riêng, và một lớp có thể có nhiều giáo viên, trợ giảng cùng dạy.',
+      },
+      {
+        q: 'Gặp lỗi khi dùng thì báo ai?',
+        a: 'Trong app có mục “Báo lỗi & góp ý”, gửi thẳng cho đội Tiny Ant. Cần gấp thì gọi hoặc nhắn Zalo 0906 490 974.',
       },
       {
         q: 'Tôi có thể dùng thử trước khi đăng ký không?',
@@ -418,20 +522,13 @@ export const home = {
   },
 
   cta: {
-    // 2 dòng như thiết kế
-    titleLines: ['Bắt đầu hành trình', 'học tập vui hơn mỗi ngày'],
-    lead: 'Đăng ký dùng thử miễn phí để trải nghiệm lớp học thông minh dành cho trung tâm.',
+    titleLines: ['Bắt đầu với Tiny Ant', 'ngay trong tuần này'],
+    lead: 'Đăng ký dùng thử miễn phí 1 tháng. Tiny Ant gọi lại trong 1 ngày làm việc để hướng dẫn thầy cô bắt đầu.',
     button: 'Đăng ký dùng thử miễn phí ngay',
     // Khi trình duyệt tắt JavaScript (pop-up không dùng được)
     noJs: 'Để đăng ký dùng thử, thầy cô gọi',
     noJsOr: 'hoặc email',
     note: 'Đội ngũ Tiny Ant sẽ liên hệ trong 1 ngày làm việc.',
-  },
-
-  // Tranh "Hòn đá to" cạnh khối đăng ký
-  friends: {
-    title: 'Học cùng bạn bè',
-    subtitle: 'Mỗi ngày thêm một điều hay',
   },
 } as const
 
@@ -471,16 +568,25 @@ export const pricingPage = {
       items: [
         'Link thi thử xếp lớp, tự chấm, xếp trình độ',
         'Hẹn học thử miễn phí vào buổi học thật',
-        'Phễu tuyển sinh: Quan tâm → Ghi danh',
+        'Chăm sóc học viên tiềm năng: hẹn gọi lại, ghi chú',
       ],
     },
     {
       title: 'Vận hành lớp',
       href: '/diem-danh-hoc-sinh',
       items: [
-        'Thời khoá biểu, buổi học, buổi học bù',
+        'Lịch cố định từng thứ, buổi học bù',
         'Điểm danh nhanh, báo vắng tức thì',
-        'Tạo tài khoản hàng loạt, phiếu mã QR',
+        'Nhập học sinh từ Excel, phiếu mã QR',
+      ],
+    },
+    {
+      title: 'Giáo viên',
+      href: '/xep-lich-day',
+      items: [
+        'Lịch dạy cả trung tâm, báo trùng phòng, trùng giáo viên',
+        'Phân công giáo viên, trợ giảng theo lớp',
+        'Lương theo buổi dạy, xuất Excel',
       ],
     },
     {
@@ -489,14 +595,23 @@ export const pricingPage = {
       items: [
         'Bài tập có hạn nộp, xem ai chưa nộp',
         'Bài kiểm tra có giờ, tự chấm',
-        'Thư viện bài, ghi âm buổi học',
+        'Bài nộp bằng ảnh, bảng điểm lớp',
+      ],
+    },
+    {
+      title: 'Kho bài có sẵn',
+      href: '/kho-bai-tap-co-san',
+      items: [
+        'Tiếng Anh lớp 6 và 8, ba mức, theo Unit',
+        'Chuyên đề 12 thì, Khoa học tự nhiên lớp 6 và 8',
+        'Không tính thêm tiền',
       ],
     },
     {
       title: 'Học phí',
       href: '/quan-ly-hoc-phi',
       items: [
-        'Học phí theo tháng, sửa riêng từng lớp',
+        'Theo tháng, theo buổi hoặc gói buổi',
         'Biên lai, tự động nhắc học phí',
         'Đối soát sao kê chuyển khoản',
       ],
@@ -506,7 +621,7 @@ export const pricingPage = {
       href: '/bao-cao-phu-huynh',
       items: [
         'Báo vắng, tóm tắt buổi tối',
-        'Báo cáo học tập hằng tuần',
+        'Báo cáo hằng tuần, nhận xét tháng',
         'Tab Học phí, chuyển tài khoản bằng mã PIN',
       ],
     },
@@ -514,9 +629,9 @@ export const pricingPage = {
       title: 'Học sinh',
       href: '/hoc-sinh',
       items: [
-        'Màn hình Hôm nay, nhiệm vụ 5 phút',
-        'Chuỗi ngày học, huy hiệu, bảng xếp hạng',
-        'Luyện câu sai, game từ vựng',
+        'Luyện kiểu chạm, mỗi phần khoảng 4 phút',
+        'Hành trình Kiến Nhỏ, Nông trại kiến thức',
+        'Bạn bè: học cùng, song đấu, lớp đấu lớp',
       ],
     },
   ],
@@ -527,6 +642,10 @@ export const pricingPage = {
       {
         q: 'Dùng thử miễn phí thế nào?',
         a: 'Trung tâm được dùng thử miễn phí 1 tháng. Anh/chị đăng ký dùng thử, Tiny Ant gọi lại trong 1 ngày làm việc để hướng dẫn bắt đầu.',
+      },
+      {
+        q: 'Kho bài có sẵn có tính thêm tiền không?',
+        a: 'Không. Bài Tiếng Anh, Khoa học tự nhiên có sẵn dùng được ở mọi mức giá, không tính thêm tiền.',
       },
       {
         q: 'Thanh toán bằng cách nào?',
@@ -549,12 +668,12 @@ export const guidesPage = {
   meta: {
     title: 'Hướng dẫn quản lý trung tâm học thêm | Tiny Ant',
     description:
-      'Bài hướng dẫn thực tế cho chủ trung tâm học thêm: quản lý và nhắc học phí, thiết kế bài kiểm tra đầu vào, báo cáo học tập hằng tuần cho phụ huynh.',
+      'Hướng dẫn thực tế cho chủ trung tâm học thêm: học phí theo tháng, buổi, gói; tính lương giáo viên; xếp lịch dạy; bài kiểm tra đầu vào; báo cáo phụ huynh.',
   },
   crumb: 'Hướng dẫn',
   lesson: 'Hướng dẫn',
   title: 'Hướng dẫn quản lý trung tâm học thêm',
-  lead: 'Kinh nghiệm thực tế về học phí, tuyển sinh và làm việc với phụ huynh, dùng được cho mọi trung tâm, dù có dùng Tiny Ant hay không.',
+  lead: 'Kinh nghiệm thực tế về học phí, lương giáo viên, lịch dạy, tuyển sinh và làm việc với phụ huynh, dùng được cho mọi trung tâm, dù có dùng Tiny Ant hay không.',
   readMore: 'Đọc bài',
   published: 'Đăng ngày',
   author: 'Tiny Ant',
@@ -599,6 +718,42 @@ export const guides = [
     published: '2026-11-07',
     modified: '2026-11-07',
   },
+  {
+    href: '/huong-dan/hoc-phi-theo-thang-theo-buoi-hay-theo-goi',
+    title: 'Thu học phí theo tháng, theo buổi hay theo gói: chọn cách nào cho trung tâm nhỏ',
+    meta: {
+      title: 'Thu học phí theo tháng, theo buổi hay theo gói buổi? | Tiny Ant',
+      description:
+        'So sánh thu học phí theo tháng, theo buổi và theo gói buổi cho trung tâm học thêm: lớp nào hợp cách nào, xử lý buổi huỷ, vắng có phép, quy định nên viết sẵn.',
+    },
+    crumb: 'Học phí theo tháng, buổi hay gói',
+    published: '2026-12-11',
+    modified: '2026-12-11',
+  },
+  {
+    href: '/huong-dan/cach-tinh-luong-giao-vien-day-them',
+    title: 'Cách tính lương giáo viên dạy thêm theo buổi, kèm mẫu bảng lương',
+    meta: {
+      title: 'Cách tính lương giáo viên dạy thêm theo buổi, có mẫu | Tiny Ant',
+      description:
+        'Hướng dẫn tính lương giáo viên dạy thêm theo buổi: đặt đơn giá, đếm buổi từ điểm danh, xử lý dạy thay, dạy bù, trợ giảng, chốt kỳ. Kèm mẫu bảng lương.',
+    },
+    crumb: 'Tính lương giáo viên theo buổi',
+    published: '2026-12-11',
+    modified: '2026-12-11',
+  },
+  {
+    href: '/huong-dan/xep-lich-day-trung-tam-khong-trung',
+    title: 'Xếp lịch dạy cho trung tâm nhiều phòng, nhiều giáo viên mà không trùng',
+    meta: {
+      title: 'Cách xếp lịch dạy trung tâm học thêm không trùng phòng | Tiny Ant',
+      description:
+        'Xếp lịch dạy cho trung tâm học thêm nhiều phòng, nhiều giáo viên: chia ca cố định, xếp lớp khó trước, xem lịch theo phòng, giáo viên, đổi lịch có quy trình.',
+    },
+    crumb: 'Xếp lịch dạy không trùng',
+    published: '2026-12-11',
+    modified: '2026-12-11',
+  },
 ] as const
 
 // Trang 404
@@ -620,6 +775,7 @@ export const leadForm = {
   title: 'Đăng ký dùng thử miễn phí',
   lead: 'Để lại số điện thoại, Tiny Ant gọi lại thầy cô trong 1 ngày làm việc.',
   closeLabel: 'Đóng form đăng ký dùng thử',
+  sideNote: 'Tiny Ant gọi lại, hướng dẫn thầy cô dùng thử từng bước.',
   phoneLabel: 'Số điện thoại',
   phonePlaceholder: 'Ví dụ: 0912 345 678',
   nameLabel: 'Họ tên',
@@ -634,8 +790,6 @@ export const leadForm = {
   submit: 'Gửi đăng ký',
   submitting: 'Đang gửi…',
   success: 'Cảm ơn thầy cô! Tiny Ant sẽ gọi lại trong 1 ngày làm việc.',
-  // Điểm bút đỏ của thầy cô ở màn hình cảm ơn (trang trí)
-  gradeMark: '10',
   done: 'Đóng',
   errorLead: 'Chưa gửi được đăng ký. Thầy cô thử lại, hoặc gọi',
   errorTail: 'để được hỗ trợ ngay.',

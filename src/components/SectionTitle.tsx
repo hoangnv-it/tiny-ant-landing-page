@@ -2,35 +2,36 @@ import type { ReactNode } from 'react'
 
 type Props = {
   id?: string
-  /** Nhãn bài học kiểu sách giáo khoa cũ ("Bài 1", "Ôn tập"), hiện phía trên tiêu đề */
-  lesson?: string
+  /** Nhãn nhỏ màu brand phía trên tiêu đề ("Tuyển sinh", "Học sinh"…) */
+  eyebrow?: string
+  /** Đoạn mô tả ngắn dưới tiêu đề */
+  lead?: ReactNode
+  center?: boolean
+  /** Thêm class cho nhãn (ví dụ bg-white khi nền section là brand-soft) */
+  eyebrowClassName?: string
   className?: string
   children: ReactNode
 }
 
-// Tiêu đề section kiểu sách giáo khoa: nhãn "Bài N" đỏ phía trên, tiêu đề Bitter đậm màu ink.
-// Nhãn là trang trí (aria-hidden) để tiêu đề đọc lên vẫn gọn.
-export default function SectionTitle({ id, lesson, className = '', children }: Props) {
+// Tiêu đề section: nhãn nhỏ (trang trí, aria-hidden) + h2 + mô tả.
+export default function SectionTitle({ id, eyebrow, lead, center, eyebrowClassName, className = "", children }: Props) {
   return (
-    <h2 id={id} className={`text-h2 font-bold lg:text-h2-lg ${className}`}>
-      {lesson && <LessonTag>{lesson}</LessonTag>}
-      <span className="block">{children}</span>
-    </h2>
+    <div className={`${center ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'} ${className}`}>
+      {eyebrow && <Eyebrow className={eyebrowClassName}>{eyebrow}</Eyebrow>}
+      <h2 id={id} className="text-h2 lg:text-h2-lg">
+        {children}
+      </h2>
+      {lead && <p className="mt-3 text-lead text-ink-2 lg:text-lead-lg">{lead}</p>}
+    </div>
   )
 }
 
-/** Nhãn "Bài N": chữ đỏ in, gạch chân đỏ mảnh như đầu bài trong sách cũ */
-export function LessonTag({
-  children,
-  className = '',
-}: {
-  children: ReactNode
-  className?: string
-}) {
+/** Nhãn nhỏ đầu section: chữ brand-ink, nền brand-soft bo tròn */
+export function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`mb-1.5 inline-block border-b-2 border-accent-red pb-0.5 font-heading text-sm font-bold tracking-wide text-accent-red uppercase ${className}`}
+      className={`mb-3 inline-flex h-7 items-center rounded-full bg-brand-soft px-3 text-sm font-semibold text-brand-ink ${className}`}
     >
       {children}
     </span>

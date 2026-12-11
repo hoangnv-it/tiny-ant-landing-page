@@ -30,7 +30,7 @@ export function Component() {
         title={privacy.title}
         lead={
           <>
-            <p className="text-base text-text-muted">{privacy.updated}</p>
+            <p className="text-base text-ink-2">{privacy.updated}</p>
             <p className="mt-4">{privacy.intro}</p>
           </>
         }
@@ -43,14 +43,14 @@ export function Component() {
             <section key={s.heading} className="mt-8 first:mt-0">
               <h2 className="text-h3 font-bold lg:text-h3-lg">{s.heading}</h2>
               {s.list && (
-                <ul className="mt-3 list-disc space-y-1.5 pl-5 leading-relaxed text-text">
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 leading-relaxed text-ink">
                   {s.list.map((li) => (
                     <li key={li}>{li}</li>
                   ))}
                 </ul>
               )}
               {s.paragraphs.map((para) => (
-                <p key={para} className="mt-3 leading-relaxed text-text">
+                <p key={para} className="mt-3 leading-relaxed text-ink">
                   {para}
                 </p>
               ))}

@@ -2,7 +2,7 @@
 
 ## Mục tiêu
 
-Website marketing cho Tiny Ant tại tinyant.app. Khách hàng chính: chủ trung tâm học thêm vừa và nhỏ (khoảng 1–200 học sinh); nhà trường là nhóm phụ. Giao diện theo ảnh thiết kế `design/landing page - design.png` (phong cách sách giáo khoa cũ, tranh màu nước).
+Website marketing cho Tiny Ant tại tinyant.app. Khách hàng chính: chủ trung tâm học thêm vừa và nhỏ (khoảng 1–200 học sinh); nhà trường là nhóm phụ. Giao diện theo hệ thống thiết kế của app Tiny Ant ("Bright Storybook", `docs/thiet-ke-giao-dien.md` của repo app). Ảnh `design/landing page - design.png` (sách giáo khoa cũ) đã bỏ từ 12/2026.
 
 ## Stack
 
@@ -26,10 +26,14 @@ Viết code bằng React API như bình thường. Riêng bundle production cho 
 
 ## Luật thiết kế
 
-- Màu và khoảng cách lấy từ token trong src/styles/tokens.css (Tailwind v4 `@theme`, không có tailwind.config). Không dùng mã màu rời rạc.
-- Tiêu đề: Bitter. Chữ thường: Hanken Grotesk. Icon: SVG nội tuyến hoặc Material Symbols Outlined.
-- Chữ luôn là HTML, không nằm trong ảnh.
-- Mobile-first. Kiểm tra ở 375, 768, 1280, 1440px.
+- Hệ thống của app Tiny Ant: màu, font, icon, logo giống app. Token trong src/styles/tokens.css (Tailwind v4 `@theme`) chép từ `frontend/tailwind.config.js` của app; `node scripts/check-tokens.mjs` báo chỗ lệch. Không dùng mã màu rời rạc.
+- Chữ dùng `ink` / `ink-2` / `*-ink`; màu tươi (`brand-bright`, `info`, `warning`…) chỉ tô icon, viền, thanh. Nút chính nền `brand`.
+- Font: Be Vietnam Pro (một họ, `@fontsource/be-vietnam-pro`). Icon: Material Symbols Outlined vẽ SVG nội tuyến (`src/components/icons.tsx`, sinh bằng `scripts/build-icons.mjs`).
+- Không gradient, không kính mờ (backdrop-blur), không bóng nặng, không dark mode, không emoji làm icon. Thẻ trắng viền `line` bo lớn, bóng `shadow-card`.
+- Hình: logo và Kiến Nhỏ chỉ lấy từ bộ nhận diện của app (`src/assets/brand/`, chép bằng `node scripts/sync-brand.mjs`; `--check` để kiểm). Kiến Nhỏ chỉ xuất hiện ở hero, khối học sinh, khối đăng ký cuối trang, pop-up đăng ký và trang 404. Không vẽ thêm kiểu kiến khác.
+- Ảnh app: ảnh chụp thật dựng từ mã nguồn app với dữ liệu giả (`node scripts/app-shots/shoot.mjs [tên]`, ảnh ở `src/assets/screenshots/app/`, khai báo trong `src/components/shots.ts`). Tên người, tên trung tâm đều là tên giả; không dùng dữ liệu production. Máy tính đặt trong `BrowserFrame`, điện thoại trong `PhoneFrame`.
+- Chưa nói gì về dữ liệu (nơi lưu, sao lưu, bảo vệ dữ liệu cá nhân) cho tới khi chuyển hạ tầng về Việt Nam.
+- Chữ luôn là HTML, không nằm trong ảnh. Mobile-first. Kiểm tra ở 375, 768, 1280, 1440px.
 
 ## Luật kỹ thuật
 
@@ -44,6 +48,6 @@ Viết code bằng React API như bình thường. Riêng bundle production cho 
 
 ## Quy trình
 
-- Sau khi làm xong một section: chạy `npm run shots`, đọc ảnh chụp trong shots/, so với `design/landing page - design.png`, tự sửa chỗ lệch rồi mới báo xong.
-- Trước khi báo xong: `npm run build`, rồi `check:seo`, `check:links`, `check:hydrate`, `check:a11y`, `lint`. Lighthouse: `npm run check:lighthouse -- --path=/trang`.
+- Sau khi làm xong một section: chạy `npm run shots`, đọc ảnh chụp trong shots/, đối chiếu với luật thiết kế ở trên, tự sửa chỗ lệch rồi mới báo xong.
+- Trước khi báo xong: `npm run build`, rồi `check:seo`, `check:links`, `check:hydrate`, `check:a11y`, `lint`. Lighthouse: `npm run check:lighthouse -- --path=/trang` (Git Bash trên Windows: thêm `MSYS_NO_PATHCONV=1`). Màu và hình: `node scripts/check-tokens.mjs`, `node scripts/sync-brand.mjs --check`.
 - Báo cáo ngắn: đã làm gì, còn lệch gì so với thiết kế, chỗ nào [[TODO]].

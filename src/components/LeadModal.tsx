@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Button from './Button'
 import Icon from './icons'
-import Illustration from './Illustration'
+import Img from './Img'
+import { art } from './art'
 import { isValidPhone, normalizePhone, readSource, sendLead } from '../lib/lead'
 import { LEAD_OPEN_EVENT, type LeadOpenDetail } from '../lib/leadModal'
 import { lockScroll, unlockScroll } from '../lib/scrollLock'
@@ -14,12 +15,11 @@ const CLOSE_MS = 220
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
-// Kiểu "nhãn vở": mỗi dòng là nhãn + dòng chấm để điền, như nhãn dán bìa vở ngày xưa.
-// Focus: không có khung; dòng chấm đổi thành nét liền xanh đậm (ink, ~7:1 trên nền nhãn).
+// Ô nhập như app: viền line-strong, bo 12px, focus viền brand.
 const inputClass =
-  'min-h-11 w-full min-w-0 border-0 border-b-2 border-dotted border-print-blue bg-transparent px-1 pt-2 pb-1 text-text placeholder:text-text-muted/70 focus:border-solid focus:border-ink focus-visible:outline-none aria-invalid:border-solid aria-invalid:border-danger'
-const rowClass = 'grid items-end gap-x-3 sm:grid-cols-[9.5rem_1fr]'
-const labelClass = 'pb-1.5 text-sm font-semibold text-ink'
+  'min-h-12 w-full min-w-0 rounded-xl border border-line-strong bg-white px-4 text-ink placeholder:text-ink-3 focus:border-brand focus:ring-2 focus:ring-brand-soft focus-visible:outline-none aria-invalid:border-danger aria-invalid:ring-danger-soft'
+const rowClass = 'flex flex-col gap-1.5'
+const labelClass = 'text-sm font-semibold text-ink'
 
 /**
  * Pop-up đăng ký demo dùng chung cho mọi trang (đặt trong Layout).
@@ -162,36 +162,22 @@ export default function LeadModal() {
       onClose={onClosed}
       // Bấm ra vùng nền mờ (chính phần tử dialog, ngoài khung nội dung) để đóng
       onClick={(e) => e.target === e.currentTarget && close()}
-      className="lead-dialog m-auto max-h-[min(92dvh,44rem)] w-[min(94vw,54rem)] max-w-none overflow-visible bg-transparent p-0 text-text max-sm:mb-0 max-sm:max-h-[94dvh] max-sm:w-full"
+      className="lead-dialog m-auto max-h-[min(92dvh,44rem)] w-[min(94vw,54rem)] max-w-none overflow-visible bg-transparent p-0 text-ink max-sm:mb-0 max-sm:max-h-[94dvh] max-sm:w-full"
     >
-      <div className="relative grid max-h-[inherit] overflow-hidden rounded-panel bg-card shadow-phone max-sm:rounded-b-none md:grid-cols-[17rem_1fr]">
-        {/* Ảnh minh hoạ: dải trên cùng ở mobile, cột trái từ md. Chỉ tải khi pop-up mở lần đầu */}
-        <div className="relative h-36 overflow-hidden bg-caption md:h-auto">
-          <Illustration
-            name="form-cover"
-            sizes="(min-width: 768px) 272px, 100vw"
-            pictureClassName="block h-full p-4 md:px-6 md:py-24"
-            className="print-frame mx-auto h-full w-auto max-w-full -rotate-2 bg-caption object-contain shadow-card"
-          />
-          {/* Viền mép ảnh hoà vào trang vở */}
-          <span
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-card to-transparent md:inset-y-0 md:right-0 md:left-auto md:h-auto md:w-8 md:bg-gradient-to-l"
-          />
+      <div className="relative grid max-h-[inherit] overflow-hidden rounded-panel bg-white shadow-floating max-sm:rounded-b-none md:grid-cols-[17rem_1fr]">
+        {/* Kiến Nhỏ: dải trên cùng ở mobile, cột trái từ md */}
+        <div className="flex items-center gap-4 bg-hero-sky/60 px-5 py-4 md:flex-col md:justify-center md:gap-6 md:px-6 md:text-center">
+          <Img src={art['kien-laptop']} alt="" sizes="(min-width: 768px) 180px, 88px" className="h-16 w-auto md:h-36" />
+          <p className="text-sm font-semibold text-ink">{t.sideNote}</p>
         </div>
 
-        <div className="notebook relative overflow-y-auto px-5 pt-6 pb-6 pl-11 sm:px-8 sm:pl-14">
-          {/* Băng dính giấy dán góc, như bài được dán vào vở */}
-          <span
-            aria-hidden="true"
-            className="absolute -top-1 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-3 bg-paper-dark/80 shadow-card max-md:hidden"
-          />
+        <div className="relative overflow-y-auto px-5 pt-6 pb-6 sm:px-8">
 
           <button
             type="button"
             onClick={close}
             aria-label={t.closeLabel}
-            className="absolute top-2 right-2 grid size-11 place-items-center rounded-full text-ink hover:bg-paper-dark"
+            className="absolute top-2 right-2 grid size-11 place-items-center rounded-full text-ink hover:bg-row-hover"
           >
             <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" />
@@ -201,22 +187,16 @@ export default function LeadModal() {
           <h2 id="lead-title" className="pr-10 text-h3 font-bold lg:text-h3-lg">
             {t.title}
           </h2>
-          <p id="lead-lead" className="mt-2 text-sm text-text-muted">
+          <p id="lead-lead" className="mt-2 text-sm text-ink-2">
             {t.lead}
           </p>
 
           {status === 'success' ? (
             <div className="mt-6">
-              <div className="flex items-center gap-4 rounded-caption border-[3px] border-double border-print-blue bg-label p-4">
-                {/* Điểm 10 bút đỏ khoanh tròn của thầy cô (trang trí) */}
-                <span
-                  aria-hidden="true"
-                  className="grid size-16 shrink-0 -rotate-12 place-items-center rounded-full border-2 border-accent-red font-heading text-3xl font-bold text-accent-red italic"
-                >
-                  {t.gradeMark}
-                </span>
+              <div className="flex items-center gap-4 rounded-panel border border-success/30 bg-success-soft p-4">
+                <Img src={art['kien-reo']} alt="" sizes="64px" className="h-16 w-auto shrink-0" />
                 <p role="status" className="flex gap-2 font-semibold text-ink">
-                  <Icon name="checkCircle" className="size-6 shrink-0 text-success" />
+                  <Icon name="checkCircle" className="size-6 shrink-0 text-success-ink" />
                   {t.success}
                 </p>
               </div>
@@ -233,15 +213,13 @@ export default function LeadModal() {
               data-clarity-mask="true"
               className="mt-5 flex flex-col gap-5"
             >
-              {/* Nhãn vở: viền kép, nền vàng nhạt, các dòng chấm */}
-              <div className="flex flex-col gap-3 rounded-caption border-[3px] border-double border-print-blue bg-label px-4 pt-2 pb-4 shadow-card">
+              <div className="flex flex-col gap-4">
                 <div className={rowClass}>
                   <label htmlFor="lead-phone" className={labelClass}>
                     {t.phoneLabel}
-                    <span aria-hidden="true" className="text-danger">
-                      *
+                    <span aria-hidden="true" className="text-danger-ink">
+                      {' '}*
                     </span>
-                    :
                   </label>
                   <input
                     ref={phoneRef}
@@ -262,7 +240,7 @@ export default function LeadModal() {
                   <p
                     id="lead-phone-error"
                     aria-live="polite"
-                    className="mt-1.5 text-sm font-semibold text-danger empty:hidden sm:col-start-2"
+                    className="text-sm font-semibold text-danger-ink empty:hidden"
                   >
                     {error}
                   </p>
@@ -270,7 +248,7 @@ export default function LeadModal() {
 
                 <div className={rowClass}>
                   <label htmlFor="lead-name" className={labelClass}>
-                    {t.nameLabel}:
+                    {t.nameLabel}
                   </label>
                   <input
                     ref={nameRef}
@@ -284,7 +262,7 @@ export default function LeadModal() {
                 </div>
                 <div className={rowClass}>
                   <label htmlFor="lead-center" className={labelClass}>
-                    {t.centerLabel}:
+                    {t.centerLabel}
                   </label>
                   <input
                     id="lead-center"
@@ -309,7 +287,7 @@ export default function LeadModal() {
               {status === 'error' && (
                 <p
                   role="alert"
-                  className="rounded-card border border-danger/40 bg-white p-3 text-sm text-text"
+                  className="rounded-card border border-danger/40 bg-white p-3 text-sm text-ink"
                 >
                   {t.errorLead}{' '}
                   <a href={`tel:${contact.phone}`} className="font-semibold text-ink underline">
@@ -323,7 +301,7 @@ export default function LeadModal() {
                 {submitting ? t.submitting : t.submit}
               </Button>
 
-              <p className="text-xs leading-relaxed text-text-muted">
+              <p className="text-xs leading-relaxed text-ink-2">
                 {t.consentLead} {/* Mở tab mới để không mất phần đang điền trong form */}
                 <a
                   href={privacyPath}

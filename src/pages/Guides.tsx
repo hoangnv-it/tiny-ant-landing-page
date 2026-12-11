@@ -34,22 +34,22 @@ export function Component() {
         position="huong-dan"
       />
       <Container className="pb-section">
-        <ul className="grid gap-5 md:grid-cols-3">
+        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {guides.map((a) => (
             <li key={a.href}>
-              <article className="flex h-full flex-col rounded-caption border border-print-blue/40 bg-caption p-5 shadow-card">
-                <h2 className="font-heading text-h3 font-bold lg:text-h3-lg">
+              <article className="flex h-full flex-col rounded-card border border-line bg-white p-5 shadow-card">
+                <h2 className="text-h3 lg:text-h3-lg">
                   <a href={a.href} className="hover:underline">
                     {a.title}
                   </a>
                 </h2>
-                <p className="mt-2 text-sm text-text-muted">
+                <p className="mt-2 text-sm text-ink-2">
                   {g.published} <time dateTime={a.published}>{viDate(a.published)}</time>
                 </p>
-                <p className="mt-3 flex-1 leading-relaxed text-text">{a.meta.description}</p>
+                <p className="mt-3 flex-1 leading-relaxed text-ink-2">{a.meta.description}</p>
                 <a
                   href={a.href}
-                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink hover:underline"
+                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-ink hover:underline"
                 >
                   {g.readMore}
                   <span className="sr-only">: {a.title}</span>

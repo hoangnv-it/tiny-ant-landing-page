@@ -351,7 +351,9 @@ try {
     check(miss.length === 0, label, miss[0] ?? '')
   }
   expect('hero', [...home.hero.titleLines, home.hero.titleAccent, home.hero.lead])
-  expect('Có quen không?', [...home.problems.items])
+  expect('Có quen không?', home.problems.items.map((i) => i.text))
+  expect('kho bài có sẵn', [home.library.title, ...home.library.cards.map((c) => c.title)])
+  expect('học sinh', [home.students.title, ...home.students.cards.map((c) => c.title)])
   expect('bảng Trước / Sau', home.beforeAfter.rows.flat())
   expect(
     'vòng đời học viên',

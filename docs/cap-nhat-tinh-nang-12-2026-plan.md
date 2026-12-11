@@ -1,6 +1,6 @@
 # Cập nhật tinyant.app theo tính năng mới (12/2026)
 
-Ngày lập: 11/12/2026. Sửa lần 2: 11/12/2026. Trạng thái: **đã chốt, đang làm** (đợt 0 đã lên: f3bbd7a).
+Ngày lập: 11/12/2026. Sửa lần 2: 11/12/2026. Trạng thái: **xong, đã lên main** (đợt 0: f3bbd7a; giao diện mới + nội dung + 3 trang + 3 bài hướng dẫn: nhánh redesign-he-thong-moi, gộp vào main 11/12/2026).
 
 Đã chốt:
 - Landing **không nói gì về dữ liệu** (nơi lưu, sao lưu, bảo vệ dữ liệu cá nhân) cho tới khi chuyển hạ tầng về Việt Nam xong. Khi đó mới thêm lại.
