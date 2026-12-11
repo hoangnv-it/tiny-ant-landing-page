@@ -1,0 +1,71 @@
+{
+  "hash": "76e782dd",
+  "browserHash": "4bb007d5",
+  "optimized": {
+    "@supabase/supabase-js": {
+      "src": "../../../../../Tiny Ant/frontend/node_modules/@supabase/supabase-js/dist/index.mjs",
+      "file": "@supabase_supabase-js.js",
+      "fileHash": "ae63d7a2",
+      "needsInterop": false
+    },
+    "dompurify": {
+      "src": "../../../../../Tiny Ant/frontend/node_modules/dompurify/dist/purify.es.mjs",
+      "file": "dompurify.js",
+      "fileHash": "6649d08b",
+      "needsInterop": false
+    },
+    "qrcode": {
+      "src": "../../../../../Tiny Ant/frontend/node_modules/qrcode/lib/browser.js",
+      "file": "qrcode.js",
+      "fileHash": "12c8b5c7",
+      "needsInterop": true
+    },
+    "react": {
+      "src": "../../../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "26654d9f",
+      "needsInterop": true
+    },
+    "react-dom": {
+      "src": "../../../../node_modules/react-dom/index.js",
+      "file": "react-dom.js",
+      "fileHash": "8d3b4d5e",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "bb01686e",
+      "needsInterop": true
+    },
+    "react-router-dom": {
+      "src": "../../../../node_modules/react-router-dom/dist/index.js",
+      "file": "react-router-dom.js",
+      "fileHash": "c28bc724",
+      "needsInterop": false
+    },
+    "xlsx": {
+      "src": "../../../../../Tiny Ant/frontend/node_modules/xlsx/xlsx.mjs",
+      "file": "xlsx.js",
+      "fileHash": "aa08d609",
+      "needsInterop": false
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../../../node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "f1eb1532",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "chunk-ETHEBBY4": {
+      "file": "chunk-ETHEBBY4.js"
+    },
+    "chunk-QSUQEQIE": {
+      "file": "chunk-QSUQEQIE.js"
+    },
+    "chunk-TWLJ45QX": {
+      "file": "chunk-TWLJ45QX.js"
+    }
+  }
+}
