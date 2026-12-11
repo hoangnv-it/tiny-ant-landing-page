@@ -1,19 +1,19 @@
 // Tạo favicon, apple-touch-icon và icon cho manifest từ hình con kiến.
 // Dùng: npm run icons   (chạy lại khi đổi logo)
 //
-// Nguồn: src/assets/favicon.png (hình con kiến, nền trong suốt). Không dùng src/assets/logo.svg:
-// file đó là logo ngang có chữ và chứa cả nền ô caro giả trong suốt bị "dò" vào vector.
+// Nguồn: logo Kiến Nhỏ mới (src/assets/brand/, chép từ app bằng scripts/sync-brand.mjs).
 import { writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
 
-const SRC = 'src/assets/favicon.png'
+const SRC = 'src/assets/brand/logo-dau.webp'
+const SMALL = 'src/assets/brand/logo-dau-don.png' // nét đơn giản, rõ ở 16–32px
 const OUT = 'public'
-const PAPER = '#f2e4cc' // = --color-paper trong tokens.css
+const PAPER = '#ffffff' // nền trắng cho iOS / maskable
 
 /** Con kiến căn giữa trong ô vuông `size`, chừa `pad` (tỉ lệ) mỗi cạnh. */
-async function square(size, { pad = 0.04, background } = {}) {
+async function square(size, { pad = 0.04, background, src = SRC } = {}) {
   const inner = Math.round(size * (1 - pad * 2))
-  const mark = await sharp(SRC)
+  const mark = await sharp(src)
     .trim()
     .resize(inner, inner, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .toBuffer()
@@ -53,10 +53,10 @@ function ico(pngs) {
 
 const files = {
   'favicon.ico': ico([
-    { size: 16, data: await square(16, { pad: 0 }) },
-    { size: 32, data: await square(32, { pad: 0 }) },
+    { size: 16, data: await square(16, { pad: 0, src: SMALL }) },
+    { size: 32, data: await square(32, { pad: 0, src: SMALL }) },
   ]),
-  'favicon-32.png': await square(32, { pad: 0 }),
+  'favicon-32.png': await square(32, { pad: 0, src: SMALL }),
   // iOS không hỗ trợ trong suốt: nền giấy, chừa lề
   'apple-touch-icon.png': await square(180, { pad: 0.12, background: PAPER }),
   'icon-192.png': await square(192),

@@ -21,12 +21,14 @@ const SCREENS = [
   ['timetable', 1280, 800],
   ['fees', 1280, 800],
   ['payroll', 1280, 800],
+  ['students', 1280, 800],
   ['home', 390, 844],
   ['journey', 390, 844],
   ['farm', 390, 844],
   ['parent', 390, 844],
   ['friends', 390, 844],
   ['practice', 390, 844],
+  ['today', 390, 844],
 ]
 const filter = process.argv[2] || ''
 

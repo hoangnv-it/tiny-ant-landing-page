@@ -1,59 +1,59 @@
 {
-  "hash": "76e782dd",
-  "browserHash": "4bb007d5",
+  "hash": "044738d4",
+  "browserHash": "b686e0a6",
   "optimized": {
     "@supabase/supabase-js": {
       "src": "../../../../../Tiny Ant/frontend/node_modules/@supabase/supabase-js/dist/index.mjs",
       "file": "@supabase_supabase-js.js",
-      "fileHash": "ae63d7a2",
+      "fileHash": "1614c3a9",
       "needsInterop": false
     },
     "dompurify": {
       "src": "../../../../../Tiny Ant/frontend/node_modules/dompurify/dist/purify.es.mjs",
       "file": "dompurify.js",
-      "fileHash": "6649d08b",
+      "fileHash": "a43843d1",
       "needsInterop": false
     },
     "qrcode": {
       "src": "../../../../../Tiny Ant/frontend/node_modules/qrcode/lib/browser.js",
       "file": "qrcode.js",
-      "fileHash": "12c8b5c7",
+      "fileHash": "a482c84d",
       "needsInterop": true
     },
     "react": {
       "src": "../../../../node_modules/react/index.js",
       "file": "react.js",
-      "fileHash": "26654d9f",
+      "fileHash": "58f6450e",
       "needsInterop": true
     },
     "react-dom": {
       "src": "../../../../node_modules/react-dom/index.js",
       "file": "react-dom.js",
-      "fileHash": "8d3b4d5e",
+      "fileHash": "e04f8219",
       "needsInterop": true
     },
     "react-dom/client": {
       "src": "../../../../node_modules/react-dom/client.js",
       "file": "react-dom_client.js",
-      "fileHash": "bb01686e",
+      "fileHash": "3b224bd8",
       "needsInterop": true
     },
     "react-router-dom": {
       "src": "../../../../node_modules/react-router-dom/dist/index.js",
       "file": "react-router-dom.js",
-      "fileHash": "c28bc724",
+      "fileHash": "1c16e73a",
       "needsInterop": false
     },
     "xlsx": {
       "src": "../../../../../Tiny Ant/frontend/node_modules/xlsx/xlsx.mjs",
       "file": "xlsx.js",
-      "fileHash": "aa08d609",
+      "fileHash": "c7377e3a",
       "needsInterop": false
     },
     "react/jsx-dev-runtime": {
       "src": "../../../../node_modules/react/jsx-dev-runtime.js",
       "file": "react_jsx-dev-runtime.js",
-      "fileHash": "f1eb1532",
+      "fileHash": "a6c24104",
       "needsInterop": true
     }
   },

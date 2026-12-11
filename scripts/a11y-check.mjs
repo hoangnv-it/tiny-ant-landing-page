@@ -99,19 +99,20 @@ try {
     return (x + 0.05) / (y + 0.05)
   }
   for (const [fg, bg, min, use] of [
-    ['text-muted', 'paper', 4.5, 'chữ xám trên nền be'],
-    ['text-muted', 'card', 4.5, 'chữ xám trong thẻ'],
-    ['text-muted', 'paper-dark', 4.5, 'chữ xám trên be đậm'],
-    ['text', 'paper', 4.5, 'chữ thường'],
-    ['ink', 'paper', 4.5, 'tiêu đề'],
-    ['ink', 'paper', 4.5, 'link, chữ nút viền'],
-    ['ink-500', 'paper', 3, 'icon, viền nút (phi văn bản)'],
-    ['accent-red', 'paper', 3, 'dòng đỏ h1 (chữ lớn)'],
-    ['white', 'ink-500', 4.5, 'chữ nút đặc, tab chọn'],
-    ['white', 'ink-700', 4.5, 'chữ khối CTA'],
-    ['white', 'accent-red', 4.5, 'số trong vòng tròn đỏ'],
-    ['ink', 'paper', 3, 'viền focus trên nền be'],
-    ['white', 'ink-700', 3, 'viền focus trong khối CTA'],
+    ['ink-2', 'white', 4.5, 'chữ phụ trên nền trắng'],
+    ['ink-2', 'page', 4.5, 'chữ phụ trên nền page'],
+    ['ink-2', 'subtle', 4.5, 'chữ phụ trong thẻ subtle'],
+    ['ink-3', 'white', 4.5, 'chữ mờ trên nền trắng'],
+    ['ink', 'hero-sky', 4.5, 'chữ trên nền trời (hero, CTA)'],
+    ['ink', 'white', 4.5, 'tiêu đề, chữ thường'],
+    ['brand-ink', 'white', 4.5, 'link, chữ nhấn'],
+    ['brand-ink', 'brand-soft', 4.5, 'nhãn đầu section'],
+    ['white', 'brand', 4.5, 'chữ nút đặc'],
+    ['white', 'brand-hover', 4.5, 'chữ nút đặc khi rê chuột'],
+    ['success-ink', 'success-soft', 4.5, 'chữ xanh trên nền xanh nhạt'],
+    ['danger-ink', 'white', 4.5, 'chữ báo lỗi'],
+    ['brand-bright', 'white', 2, 'icon tô (phi văn bản, có chữ đi kèm)'],
+    ['brand', 'white', 3, 'viền focus'],
   ]) {
     const r = ratio(fg, bg)
     check(r >= min, `${fg} / ${bg} (${use})`, `${r.toFixed(2)}:1, cần ${min}`)
