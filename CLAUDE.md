@@ -26,11 +26,13 @@ Viết code bằng React API như bình thường. Riêng bundle production cho 
 
 ## Luật thiết kế
 
-- Hệ thống của app Tiny Ant: màu, font, icon, logo giống app. Token trong src/styles/tokens.css (Tailwind v4 `@theme`) chép từ `frontend/tailwind.config.js` của app; `node scripts/check-tokens.mjs` báo chỗ lệch. Không dùng mã màu rời rạc.
+- Hệ thống của app Tiny Ant: màu, font, icon, logo giống app. Token trong src/styles/tokens.css (Tailwind v4 `@theme`) chép từ `frontend/tailwind.config.js` của app; `node scripts/check-tokens.mjs` báo chỗ lệch. Không dùng mã màu rời rạc. Riêng landing có thêm `sun` / `sun-soft` / `coral` / `coral-soft` (chỉ để tô) và `coral-ink` (chữ trên `coral-soft`), khai trong `ONLY_LANDING`.
+- Sinh động (`docs/giao-dien-sinh-dong-plan.md`): mỗi việc một màu (`src/components/tones.ts`; bước Vòng đời: `stepTone` trong Lifecycle.tsx; trang tính năng: `pathTone` trong FeaturePage.tsx). Nhịp nền trang chủ: trời → trắng → 3 dải `Band` liền nhau (vàng nhạt / tím nhạt / xanh đậm) → trắng → khối Đăng ký nền `brand` chữ trắng. Hình trang trí phẳng: `Deco.tsx` (mọi trang) và `DecoHome.tsx` (chỉ trang chủ). Nhãn nổi trên ảnh app (`Callout`) chỉ ghi đúng số có trong ảnh chụp.
+- Chuyển động chỉ bằng CSS (`index.css`, phần "Sinh động"): `data-reveal` hiện dần khi cuộn, `deco-twinkle`, `deco-bob`; tắt khi giảm chuyển động. Không thêm JS cho hiệu ứng.
 - Chữ dùng `ink` / `ink-2` / `*-ink`; màu tươi (`brand-bright`, `info`, `warning`…) chỉ tô icon, viền, thanh. Nút chính nền `brand`.
 - Font: Be Vietnam Pro (một họ, `@fontsource/be-vietnam-pro`). Icon: Material Symbols Outlined vẽ SVG nội tuyến (`src/components/icons.tsx`, sinh bằng `scripts/build-icons.mjs`).
 - Không gradient, không kính mờ (backdrop-blur), không bóng nặng, không dark mode, không emoji làm icon. Thẻ trắng viền `line` bo lớn, bóng `shadow-card`.
-- Hình: logo và Kiến Nhỏ chỉ lấy từ bộ nhận diện của app (`src/assets/brand/`, chép bằng `node scripts/sync-brand.mjs`; `--check` để kiểm). Kiến Nhỏ chỉ xuất hiện ở hero, khối học sinh, khối đăng ký cuối trang, pop-up đăng ký và trang 404. Không vẽ thêm kiểu kiến khác.
+- Hình: logo và Kiến Nhỏ chỉ lấy từ bộ nhận diện của app (`src/assets/brand/`, chép bằng `node scripts/sync-brand.mjs`; `--check` để kiểm). Kiến Nhỏ chỉ xuất hiện ở hero, kho bài, khối học sinh (tranh thám hiểm), bắt đầu 3 bước, bảng giá, khối đăng ký cuối trang, pop-up đăng ký và trang 404; tối đa 6 trên trang chủ. Tranh cảnh của app đều có sẵn Kiến Nhỏ: tính là một con. Không vẽ thêm kiểu kiến khác.
 - Ảnh app: ảnh chụp thật dựng từ mã nguồn app với dữ liệu giả (`node scripts/app-shots/shoot.mjs [tên]`, ảnh ở `src/assets/screenshots/app/`, khai báo trong `src/components/shots.ts`). Tên người, tên trung tâm đều là tên giả; không dùng dữ liệu production. Máy tính đặt trong `BrowserFrame`, điện thoại trong `PhoneFrame`.
 - Chưa nói gì về dữ liệu (nơi lưu, sao lưu, bảo vệ dữ liệu cá nhân) cho tới khi chuyển hạ tầng về Việt Nam.
 - Chữ luôn là HTML, không nằm trong ảnh. Mobile-first. Kiểm tra ở 375, 768, 1280, 1440px.

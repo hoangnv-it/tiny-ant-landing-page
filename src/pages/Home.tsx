@@ -1,3 +1,4 @@
+import Band from '../components/Band'
 import Container from '../components/Container'
 import Seo from '../components/Seo'
 import { homeJsonLd } from '../lib/structuredData'
@@ -15,6 +16,8 @@ import { home } from '../content/vi'
 
 // Trang chủ kể theo hành trình của chủ trung tâm: nỗi vất vả -> trước/sau -> vòng đời học viên
 // -> kho bài có sẵn -> học sinh -> bắt đầu -> (cảm nhận) -> giá -> nhà trường -> FAQ + đăng ký.
+// Nhịp nền (docs/giao-dien-sinh-dong-plan.md mục 3.3): trời -> trắng -> 3 dải liền nhau
+// vàng nhạt (kho bài) / tím nhạt (học sinh) / xanh đậm (bắt đầu) -> trắng -> khối đăng ký nền brand.
 export default function Home() {
   const { meta } = home
   return (
@@ -33,21 +36,21 @@ export default function Home() {
         <Lifecycle />
       </Container>
 
-      <Container className="pb-section lg:pb-section-lg">
+      <Band color="sun">
         <Library />
-      </Container>
+      </Band>
 
-      <Container className="pb-section lg:pb-section-lg">
+      <Band color="discovery" prev="sun">
         <Students />
-      </Container>
+      </Band>
 
-      <Container className="pb-section lg:pb-section-lg">
+      <Band color="ink" prev="discovery">
         <Steps />
-      </Container>
+      </Band>
 
       <Testimonials />
 
-      <Container className="grid gap-section pb-section lg:pb-section-lg xl:grid-cols-[2fr_1fr] xl:items-start xl:gap-10">
+      <Container className="grid gap-section py-section lg:py-section-lg xl:grid-cols-[2fr_1fr] xl:items-start xl:gap-10">
         <PricingTeaser />
         <SchoolsNote />
       </Container>

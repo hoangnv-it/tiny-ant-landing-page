@@ -27,7 +27,8 @@ let shot = 0
 
 try {
   for (const width of WIDTHS) {
-    const page = await browser.newPage({ viewport: { width, height: 900 } })
+    // Giảm chuyển động: ảnh chụp cả trang không bị hiệu ứng hiện dần khi cuộn làm mờ phần dưới
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
     for (const [name, path] of ROUTES) {
       await page.goto(base + path, { waitUntil: 'networkidle' })
       await page.evaluate(() => document.fonts.ready)

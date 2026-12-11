@@ -1,6 +1,5 @@
 import type { RouteRecord } from 'vite-react-ssg'
 import Layout from './components/Layout'
-import Home from './pages/Home'
 import type { ArticleContent, FeatureContent } from './content/types'
 import { guides } from './content/vi'
 
@@ -40,7 +39,8 @@ export const routes: RouteRecord[] = [
     path: '/',
     element: <Layout />,
     children: [
-      { index: true, element: <Home /> },
+      // Trang chủ cũng là chunk lazy: các trang con không phải tải JS của các khối trang chủ
+      { index: true, lazy: async () => ({ Component: (await import('./pages/Home')).default }) },
       ...featureRoutes,
       { path: 'bang-gia', lazy: () => import('./pages/Pricing') },
       { path: 'chinh-sach-bao-mat', lazy: () => import('./pages/Privacy') },

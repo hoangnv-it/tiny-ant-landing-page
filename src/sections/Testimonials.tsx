@@ -12,7 +12,7 @@ const { testimonials } = home
 export default function Testimonials() {
   if (!SHOW_TESTIMONIALS) return null
   return (
-    <Container className="pb-section">
+    <Container className="pt-section lg:pt-section-lg">
       <section id="cam-nhan" aria-labelledby="cam-nhan-title">
         <SectionTitle id="cam-nhan-title" eyebrow={testimonials.eyebrow}>
           {testimonials.title}

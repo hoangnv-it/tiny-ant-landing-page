@@ -11,11 +11,13 @@ type Props = {
   media: MediaSpec
   /** Ảnh trên màn hình đầu (hero): tải ngay */
   priority?: boolean
+  /** Class thêm cho khung điện thoại (ví dụ nghiêng nhẹ ở trang học sinh) */
+  phoneClassName?: string
   className?: string
 }
 
 // Ảnh máy tính: khung trình duyệt. Ảnh điện thoại: khung điện thoại. Hình: đặt giữa trên nền brand-soft.
-export default function Media({ media, priority, className = '' }: Props) {
+export default function Media({ media, priority, phoneClassName = '', className = '' }: Props) {
   if (media.kind === 'shot') {
     if (isDesktopShot(media.name)) {
       return (
@@ -35,7 +37,7 @@ export default function Media({ media, priority, className = '' }: Props) {
           alt={media.alt}
           priority={priority}
           sizes="(min-width: 768px) 260px, 64vw"
-          className="w-[64vw] max-w-65"
+          className={`w-[64vw] max-w-65 ${phoneClassName}`}
         />
       </div>
     )

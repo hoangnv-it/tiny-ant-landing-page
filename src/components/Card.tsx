@@ -1,11 +1,12 @@
 import type { ElementType, ReactNode } from 'react'
 
-type Tone = 'default' | 'subtle' | 'brand' | 'sky'
+type Tone = 'default' | 'subtle' | 'brand' | 'sky' | 'info'
 const tones: Record<Tone, string> = {
   default: 'border-line bg-white',
   subtle: 'border-line bg-subtle',
   brand: 'border-brand-soft bg-brand-soft',
   sky: 'border-hero-sky bg-hero-sky/45',
+  info: 'border-info-soft bg-info-soft',
 }
 
 type Props = {

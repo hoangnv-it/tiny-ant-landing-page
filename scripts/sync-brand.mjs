@@ -19,7 +19,8 @@ export const FILES = [
   'kien-y-tuong.webp', 'kien-cup.webp', 'kien-ban-do.webp', 'kien-doc.webp', 'kien-kinh-lup.webp',
   'kien-sao.webp', 'kien-suy-nghi.webp', 'kien-tim.webp', 'kien-tot-nghiep.webp', 'kien-ngon-cai.webp',
   'mon-tieng-anh.png', 'mon-khtn.png', 'mon-toan.png', 'mon-van.png',
-  'kham-pha-hanh-trinh.png', 'kham-pha-nong-trai.png', 'lop-hoc-them.png',
+  'kham-pha-hanh-trinh.png', 'kham-pha-nong-trai.png', 'lop-hoc-them.png', 'lop-o-truong.png',
+  'canh-tham-hiem.webp', 'vat-sao.webp', 'vat-cup.webp', 'vat-ruong-vang.webp',
 ]
 
 const check = process.argv.includes('--check')

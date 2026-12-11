@@ -47,6 +47,14 @@
   --color-white: #ffffff;
   /* Riêng landing: viền khung điện thoại / màn che pop-up */
   --color-bezel: #102a4c;
+  /* Riêng landing: 2 màu ấm CHỈ ĐỂ TÔ (mảng nền, hình trang trí, vệt nhấn), không làm màu chữ.
+     Chữ trên nền sun-soft dùng warning-ink; chữ trên nền coral-soft dùng coral-ink (đạt 4.5:1).
+     docs/giao-dien-sinh-dong-plan.md mục 3.1 */
+  --color-sun: #ffc83d;
+  --color-sun-soft: #fff8e1;
+  --color-coral: #ff7a6b;
+  --color-coral-soft: #ffefec;
+  --color-coral-ink: #b23a2e;
 
   /* Cỡ chữ: mobile / từ lg */
   --text-h1: 2rem;

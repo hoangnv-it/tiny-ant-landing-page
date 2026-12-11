@@ -236,3 +236,122 @@
     }
   }
 }
+
+/* ---- Sinh động (docs/giao-dien-sinh-dong-plan.md mục 4–5) ----
+   Chỉ CSS, không thêm JS. Hiệu ứng theo cuộn dùng scroll-driven animation: trình duyệt chưa hỗ trợ
+   thì nội dung đứng yên, vẫn đủ. Tất cả tắt khi giảm chuyển động. Chỉ dùng opacity / transform /
+   box-shadow / left (không đụng translate / rotate / scale riêng lẻ mà Tailwind dùng). */
+@layer components {
+  /* Vệt bút đánh dấu màu sun dưới chữ nhấn của tiêu đề (gạch chân dày, nằm dưới chữ) */
+  .marker {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-sun);
+    text-decoration-thickness: 0.32em;
+    text-underline-offset: -0.16em;
+    text-decoration-skip-ink: none;
+  }
+
+  /* Thanh tiến độ Vòng đời: chấm viền theo màu bước; bước đang đọc tô nền nhạt và phóng nhẹ */
+  .rail-dot {
+    border-color: var(--tone);
+  }
+
+  /* Kiến tên lửa ở "Bắt đầu 3 bước": đứng cuối đường khi không có hiệu ứng */
+  .steps-ant {
+    left: calc(100% - var(--ant-w));
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.7);
+    }
+  }
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes rail-on {
+    0%,
+    100% {
+      background-color: var(--color-white);
+      transform: scale(1);
+    }
+    20%,
+    80% {
+      background-color: var(--tone-soft);
+      transform: scale(1.15);
+    }
+  }
+  @keyframes ant-fly {
+    from {
+      left: 0;
+    }
+    to {
+      left: calc(100% - var(--ant-w));
+    }
+  }
+  @keyframes header-lift {
+    to {
+      box-shadow: 0 2px 0 var(--color-brand-bright);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .deco-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+    .deco-twinkle-late {
+      animation-delay: 1.4s;
+    }
+    .deco-bob {
+      animation: bob 3.6s ease-in-out infinite;
+    }
+
+    @supports (animation-timeline: view()) {
+      /* Hiện dần khi cuộn tới. Phần tử đã ở trong màn hình lúc mở trang hiện ngay. */
+      .js [data-reveal] {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+      .rail-dot {
+        animation: rail-on linear both;
+        animation-range: cover 0% cover 100%;
+        /* animation-timeline: --step-N đặt bằng lớp Tailwind (tones.ts railTimeline) */
+      }
+      .steps-ant {
+        animation: ant-fly ease-out both;
+        animation-timeline: view();
+        animation-range: entry 30% cover 55%;
+      }
+    }
+  }
+
+  /* Header: viền dưới đổi sang brand-bright khi đã cuộn xuống (không phải chuyển động) */
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation: header-lift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80px;
+    }
+  }
+}

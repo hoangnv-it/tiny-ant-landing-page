@@ -189,18 +189,23 @@ export const home = {
       'Màn hình Tổng quan trung tâm trong Tiny Ant: số học viên, học phí đã thu, việc cần xử lý hôm nay và phễu tuyển sinh',
     phoneAlt:
       'Màn hình Hôm nay của học sinh trong Tiny Ant: lời chào, chuỗi ngày học và bài cần làm trước',
+    // Nhãn nổi trên ảnh: số lấy đúng từ ảnh chụp dữ liệu giả (overview.png, home.png)
+    callouts: [
+      { icon: 'groups', text: '86 học viên đang học' },
+      { icon: 'bolt', text: '12 ngày học liên tiếp' },
+    ],
   },
 
   problems: {
     eyebrow: 'Có quen không?',
     title: 'Những việc làm trung tâm mệt nhất',
     items: [
-      { icon: 'editNote', text: 'Điểm danh bằng sổ giấy, cuối tháng ngồi cộng tay từng lớp.' },
-      { icon: 'calendar', text: 'Xếp lịch dạy bằng bảng tính, trùng phòng, trùng giáo viên mới biết.' },
-      { icon: 'payments', text: 'Cuối tháng đếm buổi dạy để tính lương cho từng giáo viên.' },
-      { icon: 'chat', text: 'Con vắng, có bài mới, sắp đến hạn nộp: lại nhắn Zalo từng phụ huynh.' },
-      { icon: 'receipt', text: 'Đến kỳ học phí phải nhắc từng nhà, rồi dò sao kê xem ai đã đóng.' },
-      { icon: 'menuBook', text: 'Muốn giao thêm bài luyện tập mà không có thời gian soạn.' },
+      { icon: 'editNote', tone: 'brand', text: 'Điểm danh bằng sổ giấy, cuối tháng ngồi cộng tay từng lớp.' },
+      { icon: 'calendar', tone: 'info', text: 'Xếp lịch dạy bằng bảng tính, trùng phòng, trùng giáo viên mới biết.' },
+      { icon: 'payments', tone: 'info', text: 'Cuối tháng đếm buổi dạy để tính lương cho từng giáo viên.' },
+      { icon: 'chat', tone: 'success', text: 'Con vắng, có bài mới, sắp đến hạn nộp: lại nhắn Zalo từng phụ huynh.' },
+      { icon: 'receipt', tone: 'sun', text: 'Đến kỳ học phí phải nhắc từng nhà, rồi dò sao kê xem ai đã đóng.' },
+      { icon: 'menuBook', tone: 'brand', text: 'Muốn giao thêm bài luyện tập mà không có thời gian soạn.' },
     ],
     conclusion: 'Tiny Ant gom tất cả vào một chỗ. Xem vòng đời một học viên bên dưới.',
   },
@@ -226,6 +231,7 @@ export const home = {
     eyebrow: 'Vòng đời một học viên',
     title: 'Vòng đời một học viên tại trung tâm',
     lead: 'Từ lúc phụ huynh hỏi thăm tới khi con học đều mỗi tuần, Tiny Ant đi cùng trung tâm ở từng bước.',
+    railLabel: 'Các bước trong vòng đời học viên',
     blocks: [
       {
         id: 'tuyen-sinh',
@@ -242,6 +248,10 @@ export const home = {
           name: 'students',
           alt: 'Danh sách học viên học thử trong Tiny Ant: điểm thi thử, trình độ, buổi học thử đã hẹn và nút Ghi danh',
         },
+        callouts: [
+          { icon: 'quiz', text: 'Thi thử: 8,5/10 · Nâng cao' },
+          { icon: 'event', text: 'Học thử 17:30 Thứ 7, 12/12' },
+        ],
         links: [{ href: '/kiem-tra-dau-vao', label: 'Xem chi tiết: tuyển sinh và kiểm tra đầu vào' }],
       },
       {
@@ -259,6 +269,10 @@ export const home = {
           name: 'today',
           alt: 'Trang Hôm nay của giáo viên trong Tiny Ant: buổi dạy hôm nay, nút Điểm danh, bài đến hạn còn em chưa nộp',
         },
+        callouts: [
+          { icon: 'checkCircle', text: 'Đã điểm danh đủ' },
+          { icon: 'assignment', text: '9/14 em đã nộp bài' },
+        ],
         links: [
           { href: '/diem-danh-hoc-sinh', label: 'Xem chi tiết: điểm danh' },
           { href: '/giao-bai-tap-online', label: 'Xem chi tiết: giao bài tập' },
@@ -279,6 +293,10 @@ export const home = {
           name: 'fees',
           alt: 'Màn hình Học phí trong Tiny Ant: danh sách phiếu thu theo tháng, theo buổi, theo gói và trạng thái đã đóng',
         },
+        callouts: [
+          { icon: 'payments', text: 'Đã thu 9.483.000đ' },
+          { icon: 'receipt', text: 'Còn nợ 3.202.000đ' },
+        ],
         links: [{ href: '/quan-ly-hoc-phi', label: 'Xem chi tiết: quản lý học phí' }],
       },
       {
@@ -296,6 +314,10 @@ export const home = {
           name: 'timetable',
           alt: 'Lịch dạy theo tuần của cả trung tâm trong Tiny Ant, mỗi giáo viên một màu, có phòng học',
         },
+        callouts: [
+          { icon: 'calendar', text: 'Tuần này: 21 giờ, 14 buổi' },
+          { icon: 'groups', text: '5 giáo viên, mỗi người một màu' },
+        ],
         links: [
           { href: '/xep-lich-day', label: 'Xem chi tiết: xếp lịch dạy' },
           { href: '/tinh-luong-giao-vien', label: 'Xem chi tiết: tính lương giáo viên' },
@@ -316,6 +338,10 @@ export const home = {
           name: 'parent',
           alt: 'Màn hình tổng quan của phụ huynh trong Tiny Ant: việc cần chú ý, lịch học hôm nay, kết quả tuần này',
         },
+        callouts: [
+          { icon: 'checkCircle', text: 'Không có gì cần lo' },
+          { icon: 'chart', text: 'Điểm trung bình tuần: 9' },
+        ],
         links: [{ href: '/bao-cao-phu-huynh', label: 'Xem chi tiết: báo cáo phụ huynh' }],
       },
       {
@@ -333,6 +359,10 @@ export const home = {
           name: 'home',
           alt: 'Màn hình Hôm nay của học sinh trong Tiny Ant: việc cần làm, chuỗi ngày học, mục tiêu tuần',
         },
+        callouts: [
+          { icon: 'assignment', text: '3 việc cần làm hôm nay' },
+          { icon: 'chart', text: 'Mục tiêu tuần: 56%' },
+        ],
         links: [{ href: '/hoc-sinh', label: 'Xem chi tiết: dành cho học sinh' }],
       },
       {
@@ -350,6 +380,10 @@ export const home = {
           name: 'overview',
           alt: 'Màn hình Tổng quan trung tâm trong Tiny Ant: số học viên, học phí, việc cần xử lý và phễu tuyển sinh',
         },
+        callouts: [
+          { icon: 'chart', text: 'Tỷ lệ thu học phí 74%' },
+          { icon: 'bolt', text: '4 việc cần xử lý' },
+        ],
         links: [{ href: '/bang-gia', label: 'Xem bảng giá' }],
       },
     ],
@@ -412,7 +446,14 @@ export const home = {
         alt: 'Trang Bạn bè trong Tiny Ant: hẹn học cùng, thử thách của lớp',
       },
     ],
-    extra: 'Còn có rương báu, thử thách hôm nay, chuỗi ngày học và huy hiệu.',
+    rewardsLabel: 'Còn có',
+    // art: hình vật thưởng của app; không có hình thì icon (Chuỗi ngày học)
+    rewards: [
+      { art: 'vat-ruong-vang', label: 'Rương báu' },
+      { art: 'vat-sao', label: 'Thử thách hôm nay' },
+      { icon: 'bolt', label: 'Chuỗi ngày học' },
+      { art: 'vat-cup', label: 'Huy hiệu' },
+    ],
     link: 'Xem Tiny Ant cho học sinh',
   },
 

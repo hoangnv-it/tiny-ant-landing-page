@@ -31,10 +31,10 @@ export function Component() {
         noindex
       />
       <Container className="pt-6 pb-section">
-        <div className="flex flex-col items-start gap-6 rounded-hero border border-hero-sky bg-hero-sky/45 px-5 py-8 sm:flex-row sm:items-center sm:px-10 sm:py-12">
+        <div className="flex flex-col items-start gap-6 rounded-hero bg-hero-sky px-5 py-8 sm:flex-row sm:items-center sm:px-10 sm:py-12">
           <Img src={art['kien-suy-nghi']} alt="" sizes="120px" className="h-36 w-auto" priority />
           <div>
-            <Eyebrow className="bg-white">{notFound.lesson}</Eyebrow>
+            <Eyebrow white>{notFound.lesson}</Eyebrow>
             <h1 className="text-h1 lg:text-h1-lg">{notFound.title}</h1>
             <p className="mt-4 max-w-2xl text-lead text-ink-2">{notFound.text}</p>
             <Button href="/" className="mt-6">

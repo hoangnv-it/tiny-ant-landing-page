@@ -20,7 +20,7 @@ for (const [k, v] of Object.entries(config.theme.extend.colors)) {
 
 const css = await readFile(path.join(ROOT, 'src/styles/tokens.css'), 'utf8')
 const mine = Object.fromEntries([...css.matchAll(/--color-([a-z0-9-]+):\s*(#[0-9a-f]{3,8})/gi)].map((m) => [m[1], m[2].toLowerCase()]))
-const ONLY_LANDING = new Set(['white', 'bezel'])
+const ONLY_LANDING = new Set(['white', 'bezel', 'sun', 'sun-soft', 'coral', 'coral-soft', 'coral-ink'])
 
 const errors = []
 for (const [name, hex] of Object.entries(app)) {

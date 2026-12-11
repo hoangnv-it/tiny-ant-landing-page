@@ -12,7 +12,8 @@ const server = await preview({ preview: { port: 4194, strictPort: false } })
 const base = server.resolvedUrls.local[0].replace(/\/$/, '')
 const browser = await chromium.launch()
 // axe cần trang mở qua context riêng
-const newPage = async (opts) => (await browser.newContext(opts)).newPage()
+// Giảm chuyển động: phần tử chưa cuộn tới không bị mờ (hiệu ứng hiện dần) khi axe đo độ tương phản
+const newPage = async (opts) => (await browser.newContext({ reducedMotion: 'reduce', ...opts })).newPage()
 let failed = 0
 const check = (ok, label, detail = '') => {
   console.log(`${ok ? '✓' : '✗'} ${label}${detail !== '' ? ` — ${detail}` : ''}`)

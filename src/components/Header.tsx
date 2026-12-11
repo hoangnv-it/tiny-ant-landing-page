@@ -49,7 +49,7 @@ export default function Header() {
   return (
     <header
       onKeyDown={onKeyDown}
-      className="sticky top-0 z-40 bg-white shadow-header"
+      className="site-header sticky top-0 z-40 bg-white shadow-header"
     >
       <Container className="flex h-header items-center gap-4">
         <Logo priority />

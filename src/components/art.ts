@@ -21,6 +21,11 @@ import monVan from '../assets/brand/mon-van.png?w=93;186&responsive'
 import hanhTrinh from '../assets/brand/kham-pha-hanh-trinh.png?w=116;232&responsive'
 import nongTrai from '../assets/brand/kham-pha-nong-trai.png?w=116;232&responsive'
 import lopHocThem from '../assets/brand/lop-hoc-them.png?w=161;322&responsive'
+import lopOTruong from '../assets/brand/lop-o-truong.png?w=64;124&responsive'
+import canhThamHiem from '../assets/brand/canh-tham-hiem.webp?w=320;484&responsive'
+import vatSao from '../assets/brand/vat-sao.webp?w=56;112&responsive'
+import vatCup from '../assets/brand/vat-cup.webp?w=56;112&responsive'
+import vatRuongVang from '../assets/brand/vat-ruong-vang.webp?w=72;144&responsive'
 
 export const art = {
   'kien-chao': kienChao,
@@ -45,5 +50,10 @@ export const art = {
   'hanh-trinh': hanhTrinh,
   'nong-trai': nongTrai,
   'lop-hoc-them': lopHocThem,
+  'lop-o-truong': lopOTruong,
+  'canh-tham-hiem': canhThamHiem,
+  'vat-sao': vatSao,
+  'vat-cup': vatCup,
+  'vat-ruong-vang': vatRuongVang,
 }
 export type ArtName = keyof typeof art

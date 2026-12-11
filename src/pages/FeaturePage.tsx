@@ -4,6 +4,7 @@ import Media from '../components/Media'
 import PageHero from '../components/PageHero'
 import SectionTitle from '../components/SectionTitle'
 import Seo from '../components/Seo'
+import { tones, type Tone } from '../components/tones'
 import { subpageJsonLd } from '../lib/structuredData'
 import FaqCtaSheet from '../sections/FaqCtaSheet'
 import type { FeatureContent } from '../content/types'
@@ -11,6 +12,22 @@ import { pageLinks, subpage } from '../content/vi'
 
 // Khuôn trang tính năng / đối tượng: mở đầu (nỗi đau) -> 3–5 phần tính năng (h2) -> cách dùng
 // -> 2 trang liên quan -> FAQ riêng + khối đăng ký. Nội dung: src/content/features/<trang>.ts
+// Màu theo việc (pathTone): khung mở đầu, mảng sau ảnh, dấu tích, số bước, viền link liên quan.
+// Trang học sinh (discovery) cho điện thoại nghiêng nhẹ.
+/** Màu của trang theo đường dẫn (docs/giao-dien-sinh-dong-plan.md mục 3.2). Không có: nền trời mặc định. */
+const pathTone: Record<string, Tone> = {
+  '/kiem-tra-dau-vao': 'coral',
+  '/diem-danh-hoc-sinh': 'brand',
+  '/giao-bai-tap-online': 'brand',
+  '/quan-ly-hoc-phi': 'sun',
+  '/kho-bai-tap-co-san': 'sun',
+  '/xep-lich-day': 'info',
+  '/tinh-luong-giao-vien': 'info',
+  '/nha-truong': 'info',
+  '/bao-cao-phu-huynh': 'success',
+  '/hoc-sinh': 'discovery',
+}
+
 export default function FeaturePage({ content: c }: { content: FeatureContent }) {
   const crumbs = [
     { name: subpage.home, href: '/' },
@@ -18,6 +35,9 @@ export default function FeaturePage({ content: c }: { content: FeatureContent })
   ]
   const related = c.related.map((href) => pageLinks.find((p) => p.href === href)!)
   const position = c.path.slice(1)
+  const tone = pathTone[c.path] ?? 'brand'
+  const t = tones[tone]
+  const playful = tone === 'discovery'
 
   return (
     <>
@@ -41,6 +61,7 @@ export default function FeaturePage({ content: c }: { content: FeatureContent })
         lead={<p>{c.hero.lead}</p>}
         media={c.hero.media}
         position={`${position}-hero`}
+        tone={pathTone[c.path]}
       />
 
       <Container className="pb-section">
@@ -68,7 +89,7 @@ export default function FeaturePage({ content: c }: { content: FeatureContent })
             aria-labelledby={`${s.id}-title`}
             className={
               s.media
-                ? 'grid gap-8 rounded-card border border-line bg-page p-5 sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-14 lg:p-10'
+                ? 'grid gap-8 rounded-card border border-line bg-white p-5 shadow-card sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-14 lg:p-10'
                 : 'max-w-3xl'
             }
           >
@@ -83,7 +104,7 @@ export default function FeaturePage({ content: c }: { content: FeatureContent })
                 <ul className="mt-5 flex flex-col gap-2.5">
                   {s.points.map((p) => (
                     <li key={p} className="flex gap-3 leading-relaxed text-ink">
-                      <Icon name="checkCircle" className="mt-0.5 size-5 shrink-0 text-brand-bright" />
+                      <Icon name="checkCircle" className={`mt-0.5 size-5 shrink-0 ${t.icon}`} />
                       {p}
                     </li>
                   ))}
@@ -91,7 +112,9 @@ export default function FeaturePage({ content: c }: { content: FeatureContent })
               )}
             </div>
             {s.media && (
-              <Media media={s.media} className={i % 2 ? 'lg:order-first' : ''} />
+              <div className={`min-w-0 rounded-panel p-4 sm:p-6 ${t.soft} ${i % 2 ? 'lg:order-first' : ''}`}>
+                <Media media={s.media} phoneClassName={playful ? (i % 2 ? 'rotate-2' : '-rotate-2') : ''} />
+              </div>
             )}
           </section>
         </Container>
@@ -109,7 +132,7 @@ export default function FeaturePage({ content: c }: { content: FeatureContent })
               <li key={step.title} className="rounded-card border border-line bg-white p-5 shadow-card">
                 <span
                   aria-hidden="true"
-                  className="grid size-10 place-items-center rounded-xl bg-brand-soft text-lg font-bold text-brand-ink"
+                  className={`grid size-10 place-items-center rounded-xl text-lg font-bold ${t.fill} ${t.onFill}`}
                 >
                   {i + 1}
                 </span>
@@ -131,7 +154,7 @@ export default function FeaturePage({ content: c }: { content: FeatureContent })
               <li key={r.href}>
                 <a
                   href={r.href}
-                  className="group flex h-full items-center gap-4 rounded-card border border-line bg-white p-5 shadow-card transition-colors hover:border-brand-bright hover:shadow-hover"
+                  className={`group flex h-full items-center gap-4 rounded-card border border-line bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${t.hoverBorder}`}
                 >
                   <span className="flex-1">
                     <span className="block text-h3 font-bold text-ink group-hover:underline">
