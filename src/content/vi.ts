@@ -411,10 +411,6 @@ export const home = {
         a: 'Có. Mỗi giáo viên có tài khoản riêng, và một lớp có thể có nhiều giáo viên cùng dạy.',
       },
       {
-        q: 'Dữ liệu của trung tâm lưu ở đâu, có an toàn không?',
-        a: 'Mỗi giáo viên, học sinh và phụ huynh đăng nhập bằng tài khoản riêng. [[TODO: nơi lưu trữ dữ liệu, sao lưu, bảo mật]]',
-      },
-      {
         q: 'Tôi có thể dùng thử trước khi đăng ký không?',
         a: 'Có. Tiny Ant cho dùng thử miễn phí 1 tháng. Anh/chị đăng ký dùng thử ngay bên cạnh, chúng tôi liên hệ trong 1 ngày làm việc để hướng dẫn bắt đầu.',
       },
