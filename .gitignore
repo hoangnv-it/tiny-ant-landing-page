@@ -13,3 +13,5 @@ assets-originals
 
 # Thư mục tạm của wrangler dev
 .wrangler
+
+scripts/app-shots/.vite/
